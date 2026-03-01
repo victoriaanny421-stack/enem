@@ -1,0 +1,1584 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimuENEM 2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ═══════════════════════════════════════
+   VARIÁVEIS
+═══════════════════════════════════════ */
+      :root {
+        --rose: #f8b4c8;
+        --rose-l: #fde8f0;
+        --lav: #c5b8f0;
+        --lav-l: #ede9fb;
+        --mint: #a8e6cf;
+        --mint-l: #e0f7ee;
+        --sky: #a8d8f0;
+        --sky-l: #dff0fa;
+        --peach: #ffd3b6;
+        --peach-l: #fff0e6;
+        --cream: #fdf8f0;
+        --white: #fff;
+        --text: #3d3452;
+        --text2: #6e6488;
+        --muted: #9e96b5;
+        --ok: #6bcf99;
+        --err: #f5938a;
+        --sh: 0 8px 32px rgba(61, 52, 82, 0.1);
+        --sh2: 0 2px 12px rgba(61, 52, 82, 0.07);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--lav-l);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--lav);
+        border-radius: 3px;
+      }
+
+      /* ═══════════════════════════════════════
+   SPLASH
+═══════════════════════════════════════ */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: linear-gradient(
+          135deg,
+          #fde8f0,
+          #ede9fb 40%,
+          #e0f7ee 70%,
+          #dff0fa
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        transition: opacity 0.7s;
+      }
+      #splash.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .sp-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #c5b8f0, #f8b4c8, #a8e6cf);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+      }
+      .sp-year {
+        font-size: 0.85rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--text2);
+        font-weight: 300;
+      }
+      .sp-bar {
+        width: 200px;
+        height: 5px;
+        background: rgba(197, 184, 240, 0.25);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .sp-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--rose),
+          var(--lav),
+          var(--mint)
+        );
+        animation: spFill 2s ease forwards;
+      }
+      @keyframes spFill {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      /* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        height: 64px;
+        padding: 0 28px;
+        background: rgba(253, 248, 240, 0.95);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(197, 184, 240, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--sh2);
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.45rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #c5b8f0, #f8b4c8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+      }
+      .logo span {
+        display: block;
+        font-size: 0.58rem;
+        font-weight: 400;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        -webkit-text-fill-color: var(--muted);
+        background: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .timer-box {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--lav-l), var(--rose-l));
+        padding: 7px 16px;
+        border-radius: 22px;
+        box-shadow: var(--sh2);
+      }
+      #timer {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #6a4fb8;
+        min-width: 56px;
+        text-align: center;
+      }
+      .timer-box.warn {
+        background: linear-gradient(135deg, #fde8f0, #fff0e6);
+      }
+      .timer-box.warn #timer {
+        color: #d4496a;
+        animation: blink 1s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* ═══════════════════════════════════════
+   BOTÕES
+═══════════════════════════════════════ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s;
+        border: none;
+        white-space: nowrap;
+        text-decoration: none;
+        font-size: 1rem;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--lav), var(--rose));
+        color: #fff;
+        border-radius: 50px;
+        padding: 14px 40px;
+        box-shadow: 0 4px 18px rgba(197, 184, 240, 0.5);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 26px rgba(197, 184, 240, 0.6);
+      }
+      .btn-ghost {
+        background: var(--white);
+        color: var(--text);
+        border: 2px solid rgba(197, 184, 240, 0.5);
+        border-radius: 50px;
+        padding: 12px 28px;
+        font-size: 0.92rem;
+      }
+      .btn-ghost:hover {
+        border-color: var(--lav);
+        background: var(--lav-l);
+      }
+      .btn-sm {
+        background: var(--white);
+        color: var(--text);
+        border: 2px solid rgba(197, 184, 240, 0.38);
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-size: 0.85rem;
+      }
+      .btn-sm:hover {
+        border-color: var(--lav);
+        background: var(--lav-l);
+      }
+      .btn-green {
+        background: linear-gradient(135deg, var(--mint), #5dc98a);
+        color: #fff;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-size: 0.92rem;
+        box-shadow: 0 4px 14px rgba(93, 201, 138, 0.3);
+      }
+      .btn-green:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(93, 201, 138, 0.4);
+      }
+
+      /* ═══════════════════════════════════════
+   HOME
+═══════════════════════════════════════ */
+      #menuAreas {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 60px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 42px;
+      }
+      .home-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 900;
+        line-height: 1.12;
+        text-align: center;
+        background: linear-gradient(135deg, #c5b8f0, #f8b4c8 50%, #a8e6cf);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .home-sub {
+        color: var(--text2);
+        font-size: 1rem;
+        font-weight: 300;
+        max-width: 460px;
+        line-height: 1.75;
+        text-align: center;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+        width: 100%;
+      }
+      .area-card {
+        border-radius: 18px;
+        padding: 24px 14px;
+        text-align: center;
+        box-shadow: var(--sh2);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        border: 1px solid transparent;
+        cursor: pointer;
+        background: var(--white);
+      }
+      .area-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--sh);
+      }
+      .card-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 13px;
+      }
+      .area-card h3 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .area-card p {
+        font-size: 0.73rem;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.45;
+      }
+      .ac-lc {
+        background: linear-gradient(135deg, var(--rose-l), #fff8fb);
+        border-color: rgba(248, 180, 200, 0.5);
+      }
+      .ac-lc .card-icon {
+        background: rgba(248, 180, 200, 0.22);
+      }
+      .ac-cn {
+        background: linear-gradient(135deg, var(--mint-l), #f0fff8);
+        border-color: rgba(168, 230, 207, 0.5);
+      }
+      .ac-cn .card-icon {
+        background: rgba(168, 230, 207, 0.28);
+      }
+      .ac-ch {
+        background: linear-gradient(135deg, var(--peach-l), #fffbf7);
+        border-color: rgba(255, 211, 182, 0.5);
+      }
+      .ac-ch .card-icon {
+        background: rgba(255, 211, 182, 0.28);
+      }
+      .ac-mt {
+        background: linear-gradient(135deg, var(--sky-l), #f0f8ff);
+        border-color: rgba(168, 216, 240, 0.5);
+      }
+      .ac-mt .card-icon {
+        background: rgba(168, 216, 240, 0.28);
+      }
+      .ac-red {
+        background: linear-gradient(135deg, var(--lav-l), #f5f2ff);
+        border-color: rgba(197, 184, 240, 0.5);
+      }
+      .ac-red .card-icon {
+        background: rgba(197, 184, 240, 0.22);
+      }
+      .home-note {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      /* ═══════════════════════════════════════
+   LOADING
+═══════════════════════════════════════ */
+      #questoesContainer {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .loading-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 80px 0;
+        text-align: center;
+      }
+      .spinner {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid rgba(197, 184, 240, 0.3);
+        border-top-color: var(--lav);
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-box p {
+        font-size: 0.95rem;
+        color: var(--text2);
+        font-weight: 500;
+      }
+
+      /* ═══════════════════════════════════════
+   CARD DE QUESTÃO
+═══════════════════════════════════════ */
+      .q-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: var(--sh);
+        border: 1px solid rgba(197, 184, 240, 0.14);
+        margin-bottom: 16px;
+        animation: slideUp 0.35s ease;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .q-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .q-num-badge {
+        font-family: "Playfair Display", serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .q-num-badge::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--lav);
+        border-radius: 1px;
+      }
+      .q-area-tag {
+        padding: 3px 12px;
+        border-radius: 14px;
+        font-size: 0.66rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .tag-lc {
+        background: var(--rose-l);
+        color: #d4496a;
+      }
+      .tag-cn {
+        background: var(--mint-l);
+        color: #2d8f5e;
+      }
+      .tag-ch {
+        background: var(--peach-l);
+        color: #c76a2b;
+      }
+      .tag-mt {
+        background: var(--sky-l);
+        color: #2a72a8;
+      }
+      .q-text {
+        font-size: 0.97rem;
+        line-height: 1.78;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .q-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .opt-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 2px solid rgba(197, 184, 240, 0.25);
+        cursor: pointer;
+        transition: all 0.2s;
+        background: #fdfcff;
+      }
+      .opt-label:hover {
+        border-color: var(--lav);
+        background: var(--lav-l);
+        transform: translateX(4px);
+      }
+      .opt-label input[type="radio"] {
+        display: none;
+      }
+      .opt-label.selected {
+        border-color: var(--lav);
+        background: var(--lav-l);
+      }
+      .opt-letter {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: rgba(197, 184, 240, 0.22);
+        color: var(--text2);
+        font-weight: 700;
+        font-size: 0.77rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .opt-label.selected .opt-letter {
+        background: var(--lav);
+        color: #fff;
+      }
+      .opt-text {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--text);
+        padding-top: 3px;
+      }
+
+      /* ═══════════════════════════════════════
+   BARRA DE AÇÃO INFERIOR
+═══════════════════════════════════════ */
+      .action-bar {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 14px 20px;
+        box-shadow: var(--sh2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .action-bar-left {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .action-bar-right {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* ═══════════════════════════════════════
+   RESULTADO
+═══════════════════════════════════════ */
+      .result-card {
+        background: var(--white);
+        border-radius: 26px;
+        padding: 48px 38px;
+        max-width: 620px;
+        margin: 40px auto;
+        text-align: center;
+        box-shadow: var(--sh);
+        animation: pop 0.5s ease;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.88);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .result-medal {
+        width: 90px;
+        height: 90px;
+        border-radius: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+      }
+      .result-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 6px;
+        background: linear-gradient(135deg, var(--lav), var(--rose));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .result-sub {
+        color: var(--text2);
+        font-size: 0.9rem;
+        margin-bottom: 28px;
+        line-height: 1.6;
+      }
+      .result-stats {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .stat-box {
+        background: var(--cream);
+        border-radius: 16px;
+        padding: 18px 22px;
+        min-width: 120px;
+        flex: 1;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .stat-lbl {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+      }
+      .stat-ok .stat-num {
+        color: var(--ok);
+      }
+      .stat-err .stat-num {
+        color: var(--err);
+      }
+      .stat-time .stat-num {
+        color: #6a4fb8;
+        font-size: 1.6rem;
+      }
+      .perf-bar-wrap {
+        text-align: left;
+        margin-bottom: 22px;
+      }
+      .perf-bar-wrap label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.77rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--text2);
+      }
+      .perf-bg {
+        height: 10px;
+        background: #f0edf8;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .perf-fill {
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(90deg, var(--lav), var(--rose));
+        transition: width 1.2s ease;
+      }
+      .result-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ═══════════════════════════════════════
+   REDAÇÃO
+═══════════════════════════════════════ */
+      .essay-layout {
+        display: grid;
+        grid-template-columns: 1fr 290px;
+        gap: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .essay-main-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: var(--sh);
+      }
+      .essay-h {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--lav), var(--rose));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .essay-sub {
+        color: var(--text2);
+        font-size: 0.86rem;
+        margin-bottom: 18px;
+        line-height: 1.6;
+      }
+      .tema-box {
+        background: linear-gradient(135deg, var(--lav-l), var(--rose-l));
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 18px;
+        border-left: 4px solid var(--lav);
+      }
+      .tema-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--lav);
+        margin-bottom: 6px;
+      }
+      .tema-text {
+        font-size: 0.97rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      textarea.essay-ta {
+        width: 100%;
+        min-height: 320px;
+        padding: 16px;
+        border: 2px solid rgba(197, 184, 240, 0.3);
+        border-radius: 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.93rem;
+        line-height: 1.85;
+        color: var(--text);
+        background: #fdfcff;
+        resize: vertical;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      textarea.essay-ta:focus {
+        border-color: var(--lav);
+      }
+      .wcount {
+        font-size: 0.73rem;
+        color: var(--muted);
+        text-align: right;
+        margin-top: 4px;
+        margin-bottom: 14px;
+      }
+      .essay-side-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--sh2);
+        border-left: 4px solid var(--lav);
+      }
+      .essay-side-h {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #6a4fb8;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+      }
+      .essay-side-card ul {
+        list-style: none;
+      }
+      .essay-side-card li {
+        font-size: 0.77rem;
+        color: var(--text2);
+        line-height: 1.55;
+        display: flex;
+        gap: 6px;
+        margin-bottom: 5px;
+      }
+      .essay-side-card li::before {
+        content: "";
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--lav);
+        flex-shrink: 0;
+        margin-top: 6px;
+      }
+
+      /* ═══════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════ */
+      .cpiece {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        animation: cfetti linear forwards;
+      }
+      @keyframes cfetti {
+        0% {
+          transform: translateY(-20px) rotate(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(105vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .essay-layout {
+          grid-template-columns: 1fr;
+        }
+        header {
+          padding: 0 14px;
+        }
+        .result-card {
+          padding: 32px 20px;
+          margin: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SPLASH -->
+    <div id="splash">
+      <div class="sp-logo">SimuENEM</div>
+      <div class="sp-year">Edição 2026</div>
+      <div class="sp-bar"><div class="sp-fill"></div></div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        SimuENEM
+        <span>Edição 2026</span>
+      </div>
+      <div class="timer-box" id="timerBox">
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#6a4fb8"
+          stroke-width="2"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span id="timer">00:00</span>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <div id="menuAreas">
+      <div>
+        <div class="home-title">Prepare-se para o ENEM com confiança</div>
+        <div class="home-sub" style="margin-top: 12px">
+          Simulado completo com 45 questões por área, cronômetro e redação.
+          Escolha uma área para começar.
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Linguagens -->
+        <div class="area-card ac-lc" onclick="iniciarArea('Linguagens')">
+          <div class="card-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#d4496a"
+              stroke-width="1.8"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path
+                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+              />
+            </svg>
+          </div>
+          <h3>Linguagens</h3>
+          <p>45 questões<br />Português · Literatura · Inglês</p>
+        </div>
+        <!-- Natureza -->
+        <div class="area-card ac-cn" onclick="iniciarArea('Natureza')">
+          <div class="card-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2d8f5e"
+              stroke-width="1.8"
+            >
+              <path
+                d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+              />
+            </svg>
+          </div>
+          <h3>Ciências da Natureza</h3>
+          <p>45 questões<br />Química · Física · Biologia</p>
+        </div>
+        <!-- Humanas -->
+        <div class="area-card ac-ch" onclick="iniciarArea('Humanas')">
+          <div class="card-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#c76a2b"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+          </div>
+          <h3>Ciências Humanas</h3>
+          <p>45 questões<br />História · Geografia · Filosofia</p>
+        </div>
+        <!-- Matemática -->
+        <div class="area-card ac-mt" onclick="iniciarArea('Matemática')">
+          <div class="card-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2a72a8"
+              stroke-width="1.8"
+            >
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+          </div>
+          <h3>Matemática</h3>
+          <p>45 questões<br />Álgebra · Geometria · Estatística</p>
+        </div>
+        <!-- Redação -->
+        <div class="area-card ac-red" onclick="iniciarRedacao()">
+          <div class="card-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#6a4fb8"
+              stroke-width="1.8"
+            >
+              <path
+                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              />
+              <path
+                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              />
+            </svg>
+          </div>
+          <h3>Redação</h3>
+          <p>Tema dissertativo-argumentativo<br />Correção automática</p>
+        </div>
+      </div>
+
+      <div style="text-align: center">
+        <div class="home-note">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--muted)"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          O cronômetro inicia ao clicar em uma área
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTAINER DAS QUESTÕES / RESULTADO -->
+    <div id="questoesContainer"></div>
+
+    <script>
+      /* ═══════════════════════════════════════
+   SVG helpers
+═══════════════════════════════════════ */
+      const SVG = {
+        check: (c = "#fff", s = 16) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`,
+        arrow: (c = "currentColor", s = 14) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`,
+        back: (c = "currentColor", s = 14) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>`,
+        star: (c = "#f59e0b", s = 46) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        book: (c = "#c5b8f0", s = 46) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        reload: (c = "#fff", s = 16) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
+        clock: (c = "#6a4fb8", s = 15) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        pen: (c = "#fff", s = 16) =>
+          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+      };
+
+      /* ═══════════════════════════════════════
+   AREA CONFIG
+═══════════════════════════════════════ */
+      const AREA_CFG = {
+        Linguagens: {
+          cat: 9,
+          tag: "tag-lc",
+          label: "Linguagens",
+          cor: "#d4496a",
+        },
+        Natureza: {
+          cat: 17,
+          tag: "tag-cn",
+          label: "Ciências da Natureza",
+          cor: "#2d8f5e",
+        },
+        Humanas: {
+          cat: 23,
+          tag: "tag-ch",
+          label: "Ciências Humanas",
+          cor: "#c76a2b",
+        },
+        Matemática: {
+          cat: 19,
+          tag: "tag-mt",
+          label: "Matemática",
+          cor: "#2a72a8",
+        },
+      };
+
+      /* ═══════════════════════════════════════
+   ESTADO GLOBAL
+═══════════════════════════════════════ */
+      let timerInterval = null;
+      let segundos = 0;
+      let questoesAtuais = [];
+      let respostasCorretas = [];
+      let respostasUsuario = [];
+      let areaAtual = "";
+
+      /* ═══════════════════════════════════════
+   SPLASH
+═══════════════════════════════════════ */
+      setTimeout(() => {
+        document.getElementById("splash").classList.add("hide");
+        setTimeout(
+          () => (document.getElementById("splash").style.display = "none"),
+          750,
+        );
+      }, 2100);
+
+      /* ═══════════════════════════════════════
+   CRONÔMETRO
+═══════════════════════════════════════ */
+      function iniciarCronometro() {
+        segundos = 0;
+        clearInterval(timerInterval);
+        const box = document.getElementById("timerBox");
+        box.style.display = "flex";
+        box.classList.remove("warn");
+
+        timerInterval = setInterval(() => {
+          segundos++;
+          const m = String(Math.floor(segundos / 60)).padStart(2, "0");
+          const s = String(segundos % 60).padStart(2, "0");
+          document.getElementById("timer").textContent = `${m}:${s}`;
+          // aviso após 1h
+          if (segundos >= 3600) box.classList.add("warn");
+        }, 1000);
+      }
+
+      function pararCronometro() {
+        clearInterval(timerInterval);
+      }
+
+      function tempoFormatado() {
+        const m = String(Math.floor(segundos / 60)).padStart(2, "0");
+        const s = String(segundos % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      /* ═══════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════ */
+      function esconderHome() {
+        document.getElementById("menuAreas").style.display = "none";
+      }
+
+      function mostrarHome() {
+        document.getElementById("menuAreas").style.display = "flex";
+        document.getElementById("questoesContainer").innerHTML = "";
+        document.getElementById("timerBox").style.display = "none";
+        document.getElementById("timer").textContent = "00:00";
+      }
+
+      function decode(str) {
+        const el = document.createElement("textarea");
+        el.innerHTML = str;
+        return el.value;
+      }
+
+      /* ═══════════════════════════════════════
+   SELECIONAR ALTERNATIVA
+═══════════════════════════════════════ */
+      function selecionarOpt(qIdx, valor) {
+        respostasUsuario[qIdx] = valor;
+        // visual
+        document.querySelectorAll(`[data-q="${qIdx}"]`).forEach((el) => {
+          el.classList.remove("selected");
+          el.querySelector(".opt-letter").style.background = "";
+          el.querySelector(".opt-letter").style.color = "";
+        });
+        const sel = document.querySelector(
+          `[data-q="${qIdx}"][data-v="${CSS.escape(valor)}"]`,
+        );
+        if (sel) {
+          sel.classList.add("selected");
+          // atualizar contador respondidas
+          atualizarContador();
+        }
+      }
+
+      function atualizarContador() {
+        const respondidas = respostasUsuario.filter((r) => r !== null).length;
+        const el = document.getElementById("respondidas-count");
+        if (el)
+          el.textContent = `${respondidas} de ${questoesAtuais.length} respondidas`;
+      }
+
+      /* ═══════════════════════════════════════
+   INICIAR ÁREA (Open Trivia DB)
+═══════════════════════════════════════ */
+      async function iniciarArea(area) {
+        esconderHome();
+        iniciarCronometro();
+        areaAtual = area;
+        const cfg = AREA_CFG[area];
+        const container = document.getElementById("questoesContainer");
+
+        container.innerHTML = `<div class="loading-box">
+    <div class="spinner"></div>
+    <p>Carregando questões de <strong>${cfg.label}</strong>…</p>
+  </div>`;
+
+        try {
+          const resp = await fetch(
+            `https://opentdb.com/api.php?amount=45&category=${cfg.cat}&type=multiple`,
+          );
+          const data = await resp.json();
+
+          if (!data.results || data.results.length === 0)
+            throw new Error("sem questões");
+
+          questoesAtuais = data.results;
+          respostasCorretas = questoesAtuais.map((q) =>
+            decode(q.correct_answer),
+          );
+          respostasUsuario = new Array(questoesAtuais.length).fill(null);
+
+          let html = "";
+          questoesAtuais.forEach((q, idx) => {
+            const alts = [
+              decode(q.correct_answer),
+              ...q.incorrect_answers.map(decode),
+            ].sort(() => Math.random() - 0.5);
+
+            const letters = ["A", "B", "C", "D", "E"];
+            const optsHtml = alts
+              .map(
+                (alt, ai) => `
+        <div class="opt-label" data-q="${idx}" data-v="${alt.replace(/"/g, "&quot;")}" onclick="selecionarOpt(${idx}, this.getAttribute('data-v'))">
+          <div class="opt-letter">${letters[ai]}</div>
+          <div class="opt-text">${alt}</div>
+        </div>`,
+              )
+              .join("");
+
+            html += `
+        <div class="q-card">
+          <div class="q-header">
+            <div class="q-num-badge">Questão ${idx + 1}</div>
+            <span class="q-area-tag ${cfg.tag}">${cfg.label}</span>
+          </div>
+          <div class="q-text">${decode(q.question)}</div>
+          <div class="q-options">${optsHtml}</div>
+        </div>`;
+          });
+
+          container.innerHTML = `
+      <div style="max-width:900px;margin:0 auto;padding:24px">
+        ${html}
+        <div class="action-bar">
+          <span class="action-bar-left" id="respondidas-count">0 de ${questoesAtuais.length} respondidas</span>
+          <div class="action-bar-right">
+            <button class="btn btn-ghost" onclick="voltarInicio()">
+              ${SVG.back()} Voltar
+            </button>
+            <button class="btn btn-green" onclick="finalizarProva()">
+              ${SVG.check()} Finalizar Prova
+            </button>
+          </div>
+        </div>
+      </div>`;
+        } catch (e) {
+          container.innerHTML = `<div class="loading-box">
+      <p style="color:var(--err)">Erro ao carregar questões. Verifique sua conexão e tente novamente.</p>
+      <button class="btn btn-ghost" onclick="voltarInicio()">${SVG.back()} Voltar</button>
+    </div>`;
+        }
+      }
+
+      /* ═══════════════════════════════════════
+   FINALIZAR PROVA
+═══════════════════════════════════════ */
+      function finalizarProva() {
+        pararCronometro();
+        const tempo = tempoFormatado();
+
+        let acertos = 0;
+        questoesAtuais.forEach((_, i) => {
+          if (respostasUsuario[i] === respostasCorretas[i]) acertos++;
+        });
+
+        const erros = questoesAtuais.length - acertos;
+        const pct = Math.round((acertos / questoesAtuais.length) * 100);
+
+        // medal
+        let medalBg, medalSvg, medalTitle, medalSub;
+        if (pct >= 80) {
+          medalBg = "linear-gradient(135deg,#fff8e0,#ffefc0)";
+          medalSvg = SVG.star("#f59e0b");
+          medalTitle = "Excelente!";
+          medalSub = "Performance acima da média — parabéns!";
+        } else if (pct >= 60) {
+          medalBg = "linear-gradient(135deg,#f0f4ff,#dde8ff)";
+          medalSvg = SVG.star("#6366f1");
+          medalTitle = "Muito Bom!";
+          medalSub = "Continue praticando e você vai arrasar!";
+        } else if (pct >= 40) {
+          medalBg = "linear-gradient(135deg,#f0fff4,#d0f5e0)";
+          medalSvg = SVG.star("#10b981");
+          medalTitle = "Bom Esforço!";
+          medalSub = "Revise os conteúdos e tente novamente.";
+        } else {
+          medalBg = "linear-gradient(135deg,var(--lav-l),var(--rose-l))";
+          medalSvg = SVG.book();
+          medalTitle = "Continue Estudando!";
+          medalSub = "Cada tentativa é um passo a mais!";
+        }
+
+        const cfg = AREA_CFG[areaAtual];
+
+        document.getElementById("questoesContainer").innerHTML = `
+    <div class="result-card">
+      <div class="result-medal" style="background:${medalBg}">${medalSvg}</div>
+      <div class="result-title">${medalTitle}</div>
+      <div class="result-sub">${medalSub}</div>
+
+      <div class="result-stats">
+        <div class="stat-box stat-ok">
+          <div class="stat-num">${acertos}</div>
+          <div class="stat-lbl">Acertos</div>
+        </div>
+        <div class="stat-box stat-err">
+          <div class="stat-num">${erros}</div>
+          <div class="stat-lbl">Erros</div>
+        </div>
+        <div class="stat-box stat-time">
+          <div class="stat-num">${tempo}</div>
+          <div class="stat-lbl">Tempo</div>
+        </div>
+      </div>
+
+      <div class="perf-bar-wrap">
+        <label>
+          <span>${cfg?.label || areaAtual}</span>
+          <span>${pct}%</span>
+        </label>
+        <div class="perf-bg">
+          <div class="perf-fill" id="pf-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="result-buttons">
+        <button class="btn btn-primary" onclick="voltarInicio()">
+          ${SVG.reload()} Novo Simulado
+        </button>
+        <button class="btn btn-ghost" onclick="iniciarArea('${areaAtual}')">
+          ${SVG.arrow()} Tentar Novamente
+        </button>
+      </div>
+    </div>`;
+
+        // animação barra
+        setTimeout(() => {
+          const bar = document.getElementById("pf-bar");
+          if (bar) bar.style.width = pct + "%";
+        }, 100);
+
+        lancarConfetti();
+      }
+
+      /* ═══════════════════════════════════════
+   REDAÇÃO
+═══════════════════════════════════════ */
+      async function iniciarRedacao() {
+        esconderHome();
+        iniciarCronometro();
+        const container = document.getElementById("questoesContainer");
+
+        container.innerHTML = `<div class="loading-box"><div class="spinner"></div><p>Carregando tema…</p></div>`;
+
+        let tema =
+          "Desafios contemporâneos para a democratização do acesso à educação de qualidade no Brasil";
+
+        try {
+          const resp = await fetch(
+            "https://brasilapi.com.br/api/feriados/v1/2024",
+          );
+          const data = await resp.json();
+          if (data && data.length) {
+            const item = data[Math.floor(Math.random() * data.length)];
+            tema = `Desafios contemporâneos relacionados a "${item.name}" na sociedade brasileira`;
+          }
+        } catch (e) {
+          /* usa tema padrão */
+        }
+
+        container.innerHTML = `
+    <div class="essay-layout">
+      <div class="essay-main-card">
+        <div class="essay-h">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c5b8f0" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Redação ENEM 2026
+        </div>
+        <p class="essay-sub">Leia o tema com atenção e escreva seu texto dissertativo-argumentativo. Apresente uma proposta de intervenção detalhada.</p>
+        <div class="tema-box">
+          <div class="tema-label">Tema da Redação</div>
+          <div class="tema-text">${tema}</div>
+        </div>
+        <textarea class="essay-ta" id="textoRedacao" placeholder="Escreva sua redação aqui…
+
+Lembre-se da estrutura:
+• Introdução: apresente o problema e sua tese
+• Desenvolvimento 1: argumento com repertório sociocultural
+• Desenvolvimento 2: aprofundamento com causas/consequências
+• Conclusão: proposta de intervenção (Agente · Ação · Modo · Finalidade)"></textarea>
+        <div class="wcount" id="wcount">0 palavras · 0 linhas</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-green" onclick="corrigirRedacao()">
+            ${SVG.check()} Finalizar Redação
+          </button>
+          <button class="btn btn-ghost" onclick="voltarInicio()">
+            ${SVG.back()} Voltar
+          </button>
+        </div>
+      </div>
+      <div class="essay-side-card">
+        <div class="essay-side-h">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6a4fb8" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Dicas ENEM
+        </div>
+        <ul>
+          <li>Apresente tese clara na introdução</li>
+          <li>Dois parágrafos de desenvolvimento com argumentos distintos</li>
+          <li>Use repertório sociocultural: dados, leis, filósofos, autores</li>
+          <li>Proposta completa: Agente · Ação · Modo · Finalidade · Detalhamento</li>
+          <li>Respeite os Direitos Humanos</li>
+          <li>Entre 250 e ~30 linhas</li>
+          <li>Evite rasuras — use pontuação correta</li>
+        </ul>
+      </div>
+    </div>`;
+
+        // contador de palavras
+        document
+          .getElementById("textoRedacao")
+          .addEventListener("input", (e) => {
+            const v = e.target.value;
+            const w = v.trim() ? v.trim().split(/\s+/).length : 0;
+            const l = v.split("\n").length;
+            document.getElementById("wcount").textContent =
+              `${w} palavras · ${l} linhas`;
+          });
+      }
+
+      /* ═══════════════════════════════════════
+   CORRIGIR REDAÇÃO
+═══════════════════════════════════════ */
+      function corrigirRedacao() {
+        pararCronometro();
+        const texto = document.getElementById("textoRedacao")?.value || "";
+        const tempo = tempoFormatado();
+        const palavras = texto.trim() ? texto.trim().split(/\s+/).length : 0;
+        const paragrafos = texto
+          .split("\n")
+          .filter((p) => p.trim() !== "").length;
+        const conectivos = [
+          "portanto",
+          "além disso",
+          "porém",
+          "todavia",
+          "assim",
+          "dessa forma",
+          "no entanto",
+          "contudo",
+          "ademais",
+          "outrossim",
+        ];
+        const usouConectivo = conectivos.some((c) =>
+          texto.toLowerCase().includes(c),
+        );
+        const temProposta =
+          /ação|governo|estado|ministério|deve|proposta|intervenção|medida|política/i.test(
+            texto,
+          );
+
+        let nota = 0;
+        if (palavras >= 250) nota += 400;
+        else if (palavras >= 150) nota += 250;
+        else nota += 100;
+        if (paragrafos >= 4) nota += 300;
+        else if (paragrafos >= 3) nota += 200;
+        if (usouConectivo) nota += 150;
+        if (temProposta) nota += 150;
+        nota = Math.min(nota, 1000);
+
+        const pct = Math.round((nota / 1000) * 100);
+
+        let medalBg, medalSvg, medalTitle, medalSub;
+        if (nota >= 800) {
+          medalBg = "linear-gradient(135deg,#fff8e0,#ffefc0)";
+          medalSvg = SVG.star("#f59e0b");
+          medalTitle = "Redação Excelente!";
+          medalSub = "Parabéns pela escrita estruturada e argumentada!";
+        } else if (nota >= 600) {
+          medalBg = "linear-gradient(135deg,#f0f4ff,#dde8ff)";
+          medalSvg = SVG.star("#6366f1");
+          medalTitle = "Boa Redação!";
+          medalSub = "Você está no caminho certo — continue praticando!";
+        } else {
+          medalBg = "linear-gradient(135deg,var(--lav-l),var(--rose-l))";
+          medalSvg = SVG.pen();
+          medalTitle = "Continue Praticando!";
+          medalSub = "Revise a estrutura e acrescente mais argumentos.";
+        }
+
+        const comps = [
+          {
+            label: "Norma Padrão",
+            val: palavras >= 200 ? 200 : palavras >= 100 ? 140 : 80,
+          },
+          { label: "Compreensão do Tema", val: paragrafos >= 3 ? 180 : 120 },
+          {
+            label: "Organização dos Argumentos",
+            val: usouConectivo ? 180 : 120,
+          },
+          {
+            label: "Mecanismos Linguísticos",
+            val: palavras >= 200 && usouConectivo ? 200 : 140,
+          },
+          { label: "Proposta de Intervenção", val: temProposta ? 200 : 100 },
+        ];
+
+        document.getElementById("questoesContainer").innerHTML = `
+    <div class="result-card" style="max-width:680px">
+      <div class="result-medal" style="background:${medalBg}">${medalSvg}</div>
+      <div class="result-title">${medalTitle}</div>
+      <div class="result-sub">${medalSub}</div>
+
+      <div class="result-stats" style="margin-bottom:20px">
+        <div class="stat-box stat-ok">
+          <div class="stat-num" style="font-size:2.5rem">${nota}</div>
+          <div class="stat-lbl">Nota / 1000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--lav)">${palavras}</div>
+          <div class="stat-lbl">Palavras</div>
+        </div>
+        <div class="stat-box stat-time">
+          <div class="stat-num">${tempo}</div>
+          <div class="stat-lbl">Tempo</div>
+        </div>
+      </div>
+
+      <div style="text-align:left;margin-bottom:22px">
+        ${comps
+          .map(
+            (c) => `
+          <div class="perf-bar-wrap" style="margin-bottom:10px">
+            <label><span>${c.label}</span><span>${c.val}/200</span></label>
+            <div class="perf-bg"><div class="perf-fill comp-bar-anim" data-val="${c.val / 2}" style="width:0%"></div></div>
+          </div>`,
+          )
+          .join("")}
+      </div>
+
+      <div class="result-buttons">
+        <button class="btn btn-primary" onclick="voltarInicio()">
+          ${SVG.reload()} Novo Simulado
+        </button>
+        <button class="btn btn-ghost" onclick="iniciarRedacao()">
+          ${SVG.pen("#3d3452")} Tentar Novamente
+        </button>
+      </div>
+    </div>`;
+
+        // animar barras
+        setTimeout(() => {
+          document.querySelectorAll(".comp-bar-anim").forEach((bar) => {
+            bar.style.width = bar.getAttribute("data-val") + "%";
+          });
+        }, 100);
+
+        lancarConfetti();
+      }
+
+      /* ═══════════════════════════════════════
+   VOLTAR AO INÍCIO
+═══════════════════════════════════════ */
+      function voltarInicio() {
+        pararCronometro();
+        segundos = 0;
+        questoesAtuais = [];
+        respostasCorretas = [];
+        respostasUsuario = [];
+        areaAtual = "";
+        mostrarHome();
+      }
+
+      /* ═══════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════ */
+      function lancarConfetti() {
+        const cols = [
+          "#f8b4c8",
+          "#c5b8f0",
+          "#a8e6cf",
+          "#a8d8f0",
+          "#ffd3b6",
+          "#fff",
+        ];
+        for (let i = 0; i < 80; i++) {
+          setTimeout(() => {
+            const el = document.createElement("div");
+            el.className = "cpiece";
+            const sz = 6 + Math.random() * 10;
+            el.style.cssText = `left:${Math.random() * 100}vw;top:-20px;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random() * cols.length)]};border-radius:${Math.random() > 0.5 ? "50%" : "2px"};animation-duration:${2 + Math.random() * 3}s`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+          }, i * 40);
+        }
+      }
+    </script>
+  </body>
+</html>
