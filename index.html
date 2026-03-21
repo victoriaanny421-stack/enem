@@ -1162,44 +1162,51 @@
         esconderHome();
         iniciarCronometro();
         areaAtual = area;
-        const cfg = AREA_CFG[area];
+
         const container = document.getElementById("questoesContainer");
 
-        container.innerHTML = `<div class="loading-box">
-    <div class="spinner"></div>
-    <p>Carregando questões de <strong>${cfg.label}</strong>…</p>
-  </div>`;
+        container.innerHTML = `
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p>Carregando questões ENEM...</p>
+    </div>`;
 
         try {
           const resp = await fetch(
-            `https://opentdb.com/api.php?amount=45&category=${cfg.cat}&type=multiple`,
+            "https://api.enem.dev/v1/exams/2023/questions",
           );
           const data = await resp.json();
 
-          if (!data.results || data.results.length === 0)
-            throw new Error("sem questões");
+          const todasQuestoes = data.questions;
 
-          questoesAtuais = data.results;
-          respostasCorretas = questoesAtuais.map((q) =>
-            decode(q.correct_answer),
-          );
+          // FILTRAR POR ÁREA
+          const mapa = {
+            Linguagens: "linguagens",
+            Natureza: "ciencias-natureza",
+            Humanas: "ciencias-humanas",
+            Matemática: "matematica",
+          };
+
+          questoesAtuais = todasQuestoes
+            .filter((q) => q.discipline === mapa[area])
+            .slice(0, 45);
+
           respostasUsuario = new Array(questoesAtuais.length).fill(null);
+          respostasCorretas = questoesAtuais.map((q) => q.correctAlternative);
 
           let html = "";
-          questoesAtuais.forEach((q, idx) => {
-            const alts = [
-              decode(q.correct_answer),
-              ...q.incorrect_answers.map(decode),
-            ].sort(() => Math.random() - 0.5);
 
+          questoesAtuais.forEach((q, idx) => {
             const letters = ["A", "B", "C", "D", "E"];
-            const optsHtml = alts
+
+            const optsHtml = q.alternatives
               .map(
                 (alt, ai) => `
-        <div class="opt-label" data-q="${idx}" data-v="${alt.replace(/"/g, "&quot;")}" onclick="selecionarOpt(${idx}, this.getAttribute('data-v'))">
+        <div class="opt-label" data-q="${idx}" data-v="${alt.letter}" onclick="selecionarOpt(${idx}, '${alt.letter}')">
           <div class="opt-letter">${letters[ai]}</div>
-          <div class="opt-text">${alt}</div>
-        </div>`,
+          <div class="opt-text">${alt.text}</div>
+        </div>
+      `,
               )
               .join("");
 
@@ -1207,11 +1214,11 @@
         <div class="q-card">
           <div class="q-header">
             <div class="q-num-badge">Questão ${idx + 1}</div>
-            <span class="q-area-tag ${cfg.tag}">${cfg.label}</span>
           </div>
-          <div class="q-text">${decode(q.question)}</div>
+          <div class="q-text">${q.context}</div>
           <div class="q-options">${optsHtml}</div>
-        </div>`;
+        </div>
+      `;
           });
 
           container.innerHTML = `
@@ -1220,23 +1227,20 @@
         <div class="action-bar">
           <span class="action-bar-left" id="respondidas-count">0 de ${questoesAtuais.length} respondidas</span>
           <div class="action-bar-right">
-            <button class="btn btn-ghost" onclick="voltarInicio()">
-              ${SVG.back()} Voltar
-            </button>
-            <button class="btn btn-green" onclick="finalizarProva()">
-              ${SVG.check()} Finalizar Prova
-            </button>
+            <button class="btn btn-ghost" onclick="voltarInicio()">Voltar</button>
+            <button class="btn btn-green" onclick="finalizarProva()">Finalizar</button>
           </div>
         </div>
-      </div>`;
+      </div>
+    `;
         } catch (e) {
-          container.innerHTML = `<div class="loading-box">
-      <p style="color:var(--err)">Erro ao carregar questões. Verifique sua conexão e tente novamente.</p>
-      <button class="btn btn-ghost" onclick="voltarInicio()">${SVG.back()} Voltar</button>
-    </div>`;
+          container.innerHTML = `
+      <div class="loading-box">
+        <p style="color:red">Erro ao carregar API ENEM</p>
+        <button onclick="voltarInicio()">Voltar</button>
+      </div>`;
         }
       }
-
       /* ═══════════════════════════════════════
    FINALIZAR PROVA
 ═══════════════════════════════════════ */
