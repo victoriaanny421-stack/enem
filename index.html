@@ -3,837 +3,1005 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SimuENEM 2026</title>
+    <title>SimuENEM 2026 | Questões Oficiais</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
-      /* ═══════════════════════════════════════
-   VARIÁVEIS
-═══════════════════════════════════════ */
-      :root {
-        --rose: #f8b4c8;
-        --rose-l: #fde8f0;
-        --lav: #c5b8f0;
-        --lav-l: #ede9fb;
-        --mint: #a8e6cf;
-        --mint-l: #e0f7ee;
-        --sky: #a8d8f0;
-        --sky-l: #dff0fa;
-        --peach: #ffd3b6;
-        --peach-l: #fff0e6;
-        --cream: #fdf8f0;
-        --white: #fff;
-        --text: #3d3452;
-        --text2: #6e6488;
-        --muted: #9e96b5;
-        --ok: #6bcf99;
-        --err: #f5938a;
-        --sh: 0 8px 32px rgba(61, 52, 82, 0.1);
-        --sh2: 0 2px 12px rgba(61, 52, 82, 0.07);
-      }
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+      :root {
+        --lav: #6a4fb8;
+        --lav-l: #f0ecfc;
+        --lav-m: #c5b8f0;
+        --rose: #d4496a;
+        --rose-l: #fdf0f3;
+        --green: #2d8f5e;
+        --green-l: #edf8f3;
+        --amber: #c76a2b;
+        --amber-l: #fdf3ec;
+        --blue: #2a72a8;
+        --blue-l: #edf4fb;
+        --text: #1a1625;
+        --muted: #7a7390;
+        --white: #fff;
+        --cream: #faf9fd;
+        --bg: #f4f2fb;
+        --sh1: 0 2px 12px rgba(106, 79, 184, 0.08);
+        --sh2: 0 6px 32px rgba(106, 79, 184, 0.14);
+        --r: 18px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         font-family: "DM Sans", sans-serif;
-        background: var(--cream);
+        background: var(--bg);
         color: var(--text);
         min-height: 100vh;
-      }
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--lav-l);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--lav);
-        border-radius: 3px;
+        overflow-x: hidden;
       }
 
-      /* ═══════════════════════════════════════
-   SPLASH
-═══════════════════════════════════════ */
+      /* ── SPLASH ── */
       #splash {
         position: fixed;
         inset: 0;
-        z-index: 200;
+        z-index: 9999;
         background: linear-gradient(
           135deg,
-          #fde8f0,
-          #ede9fb 40%,
-          #e0f7ee 70%,
-          #dff0fa
+          #0d0720 0%,
+          #2d1d60 55%,
+          #0d0720 100%
         );
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 22px;
-        transition: opacity 0.7s;
+        gap: 18px;
+        transition:
+          opacity 0.7s,
+          visibility 0.7s;
       }
-      #splash.hide {
+      #splash.out {
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
       }
       .sp-logo {
         font-family: "Playfair Display", serif;
-        font-size: 4rem;
+        font-size: clamp(2.4rem, 7vw, 4rem);
         font-weight: 900;
-        background: linear-gradient(135deg, #c5b8f0, #f8b4c8, #a8e6cf);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        line-height: 1;
+        color: #fff;
+        letter-spacing: -2px;
       }
-      .sp-year {
-        font-size: 0.85rem;
+      .sp-sub {
+        font-size: 0.78rem;
+        color: var(--lav-m);
         letter-spacing: 5px;
         text-transform: uppercase;
-        color: var(--text2);
-        font-weight: 300;
+        font-weight: 600;
       }
       .sp-bar {
         width: 200px;
-        height: 5px;
-        background: rgba(197, 184, 240, 0.25);
-        border-radius: 3px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 99px;
         overflow: hidden;
       }
       .sp-fill {
         height: 100%;
-        background: linear-gradient(
-          90deg,
-          var(--rose),
-          var(--lav),
-          var(--mint)
-        );
-        animation: spFill 2s ease forwards;
+        width: 0;
+        background: linear-gradient(90deg, var(--lav-m), #fff);
+        border-radius: 99px;
+        animation: fill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
       }
-      @keyframes spFill {
-        from {
-          width: 0;
-        }
+      @keyframes fill {
         to {
           width: 100%;
         }
       }
 
-      /* ═══════════════════════════════════════
-   HEADER
-═══════════════════════════════════════ */
+      /* ── HEADER ── */
       header {
         position: sticky;
         top: 0;
         z-index: 100;
-        height: 64px;
-        padding: 0 28px;
-        background: rgba(253, 248, 240, 0.95);
-        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(20px);
         border-bottom: 1px solid rgba(197, 184, 240, 0.2);
+        padding: 13px 24px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        box-shadow: var(--sh2);
+        box-shadow: var(--sh1);
       }
       .logo {
         font-family: "Playfair Display", serif;
         font-size: 1.45rem;
         font-weight: 900;
-        background: linear-gradient(135deg, #c5b8f0, #f8b4c8);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        line-height: 1;
+        color: var(--lav);
+        letter-spacing: -0.5px;
+        cursor: pointer;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
       }
       .logo span {
-        display: block;
-        font-size: 0.58rem;
-        font-weight: 400;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--muted);
-        -webkit-text-fill-color: var(--muted);
-        background: none;
         font-family: "DM Sans", sans-serif;
+        font-size: 0.66rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
       }
       .timer-box {
-        display: none;
-        align-items: center;
-        gap: 8px;
-        background: linear-gradient(135deg, var(--lav-l), var(--rose-l));
-        padding: 7px 16px;
-        border-radius: 22px;
-        box-shadow: var(--sh2);
-      }
-      #timer {
-        font-family: "Playfair Display", serif;
-        font-size: 1.1rem;
-        font-weight: 700;
-        color: #6a4fb8;
-        min-width: 56px;
-        text-align: center;
-      }
-      .timer-box.warn {
-        background: linear-gradient(135deg, #fde8f0, #fff0e6);
-      }
-      .timer-box.warn #timer {
-        color: #d4496a;
-        animation: blink 1s infinite;
-      }
-      @keyframes blink {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.4;
-        }
-      }
-
-      /* ═══════════════════════════════════════
-   BOTÕES
-═══════════════════════════════════════ */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: "DM Sans", sans-serif;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.25s;
-        border: none;
-        white-space: nowrap;
-        text-decoration: none;
-        font-size: 1rem;
-      }
-      .btn-primary {
-        background: linear-gradient(135deg, var(--lav), var(--rose));
-        color: #fff;
-        border-radius: 50px;
-        padding: 14px 40px;
-        box-shadow: 0 4px 18px rgba(197, 184, 240, 0.5);
-      }
-      .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 26px rgba(197, 184, 240, 0.6);
-      }
-      .btn-ghost {
-        background: var(--white);
-        color: var(--text);
-        border: 2px solid rgba(197, 184, 240, 0.5);
-        border-radius: 50px;
-        padding: 12px 28px;
-        font-size: 0.92rem;
-      }
-      .btn-ghost:hover {
-        border-color: var(--lav);
-        background: var(--lav-l);
-      }
-      .btn-sm {
-        background: var(--white);
-        color: var(--text);
-        border: 2px solid rgba(197, 184, 240, 0.38);
-        border-radius: 10px;
-        padding: 8px 18px;
-        font-size: 0.85rem;
-      }
-      .btn-sm:hover {
-        border-color: var(--lav);
-        background: var(--lav-l);
-      }
-      .btn-green {
-        background: linear-gradient(135deg, var(--mint), #5dc98a);
-        color: #fff;
-        border-radius: 50px;
-        padding: 12px 30px;
-        font-size: 0.92rem;
-        box-shadow: 0 4px 14px rgba(93, 201, 138, 0.3);
-      }
-      .btn-green:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(93, 201, 138, 0.4);
-      }
-
-      /* ═══════════════════════════════════════
-   HOME
-═══════════════════════════════════════ */
-      #menuAreas {
-        max-width: 920px;
-        margin: 0 auto;
-        padding: 60px 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 42px;
-      }
-      .home-title {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(2rem, 5vw, 3.2rem);
-        font-weight: 900;
-        line-height: 1.12;
-        text-align: center;
-        background: linear-gradient(135deg, #c5b8f0, #f8b4c8 50%, #a8e6cf);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .home-sub {
-        color: var(--text2);
-        font-size: 1rem;
-        font-weight: 300;
-        max-width: 460px;
-        line-height: 1.75;
-        text-align: center;
-      }
-      .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-        gap: 14px;
-        width: 100%;
-      }
-      .area-card {
-        border-radius: 18px;
-        padding: 24px 14px;
-        text-align: center;
-        box-shadow: var(--sh2);
-        transition:
-          transform 0.3s,
-          box-shadow 0.3s;
-        border: 1px solid transparent;
-        cursor: pointer;
-        background: var(--white);
-      }
-      .area-card:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--sh);
-      }
-      .card-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 13px;
-      }
-      .area-card h3 {
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-bottom: 4px;
-      }
-      .area-card p {
-        font-size: 0.73rem;
-        color: var(--muted);
-        font-weight: 300;
-        line-height: 1.45;
-      }
-      .ac-lc {
-        background: linear-gradient(135deg, var(--rose-l), #fff8fb);
-        border-color: rgba(248, 180, 200, 0.5);
-      }
-      .ac-lc .card-icon {
-        background: rgba(248, 180, 200, 0.22);
-      }
-      .ac-cn {
-        background: linear-gradient(135deg, var(--mint-l), #f0fff8);
-        border-color: rgba(168, 230, 207, 0.5);
-      }
-      .ac-cn .card-icon {
-        background: rgba(168, 230, 207, 0.28);
-      }
-      .ac-ch {
-        background: linear-gradient(135deg, var(--peach-l), #fffbf7);
-        border-color: rgba(255, 211, 182, 0.5);
-      }
-      .ac-ch .card-icon {
-        background: rgba(255, 211, 182, 0.28);
-      }
-      .ac-mt {
-        background: linear-gradient(135deg, var(--sky-l), #f0f8ff);
-        border-color: rgba(168, 216, 240, 0.5);
-      }
-      .ac-mt .card-icon {
-        background: rgba(168, 216, 240, 0.28);
-      }
-      .ac-red {
-        background: linear-gradient(135deg, var(--lav-l), #f5f2ff);
-        border-color: rgba(197, 184, 240, 0.5);
-      }
-      .ac-red .card-icon {
-        background: rgba(197, 184, 240, 0.22);
-      }
-      .home-note {
         display: flex;
         align-items: center;
         gap: 7px;
-        font-size: 0.78rem;
-        color: var(--muted);
-        justify-content: center;
-        margin-bottom: 12px;
+        background: var(--lav-l);
+        border-radius: 99px;
+        padding: 8px 16px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--lav);
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .timer-box.on {
+        opacity: 1;
       }
 
-      /* ═══════════════════════════════════════
-   LOADING
-═══════════════════════════════════════ */
-      #questoesContainer {
-        max-width: 900px;
+      /* ── HOME ── */
+      #home {
+        max-width: 880px;
         margin: 0 auto;
-        padding: 24px;
-      }
-      .loading-box {
+        padding: 52px 20px 80px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 18px;
-        padding: 80px 0;
+        gap: 30px;
+        animation: up 0.5s both;
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .home-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.2;
+      }
+      .home-sub {
+        font-size: 0.92rem;
+        color: var(--muted);
         text-align: center;
       }
-      .spinner {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        border: 3px solid rgba(197, 184, 240, 0.3);
+
+      /* ano box */
+      .ano-box {
+        background: var(--white);
+        border-radius: var(--r);
+        padding: 22px;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: var(--sh2);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ano-box-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .ano-box-row h3 {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      select {
+        width: 100%;
+        padding: 11px 38px 11px 14px;
+        border-radius: 12px;
+        border: 2px solid rgba(197, 184, 240, 0.3);
+        background: var(--cream);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.92rem;
+        color: var(--text);
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236a4fb8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        transition: border-color 0.2s;
+      }
+      select:focus {
+        border-color: var(--lav);
+      }
+      .ano-hint {
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+        width: 100%;
+      }
+      .acard {
+        background: var(--white);
+        border-radius: var(--r);
+        padding: 24px 20px 20px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        box-shadow: var(--sh1);
+        transition:
+          transform 0.22s,
+          box-shadow 0.22s,
+          border-color 0.22s;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      .acard::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        border-radius: var(--r) var(--r) 0 0;
+      }
+      .c-lc::before {
+        background: var(--rose);
+      }
+      .c-cn::before {
+        background: var(--green);
+      }
+      .c-ch::before {
+        background: var(--amber);
+      }
+      .c-mt::before {
+        background: var(--blue);
+      }
+      .c-rd::before {
+        background: var(--lav);
+      }
+      .acard:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--sh2);
+      }
+      .c-lc:hover {
+        border-color: rgba(212, 73, 106, 0.22);
+      }
+      .c-cn:hover {
+        border-color: rgba(45, 143, 94, 0.22);
+      }
+      .c-ch:hover {
+        border-color: rgba(199, 106, 43, 0.22);
+      }
+      .c-mt:hover {
+        border-color: rgba(42, 114, 168, 0.22);
+      }
+      .c-rd:hover {
+        border-color: rgba(106, 79, 184, 0.22);
+      }
+      .acard-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .c-lc .acard-icon {
+        background: rgba(212, 73, 106, 0.09);
+      }
+      .c-cn .acard-icon {
+        background: rgba(45, 143, 94, 0.09);
+      }
+      .c-ch .acard-icon {
+        background: rgba(199, 106, 43, 0.09);
+      }
+      .c-mt .acard-icon {
+        background: rgba(42, 114, 168, 0.09);
+      }
+      .c-rd .acard-icon {
+        background: rgba(106, 79, 184, 0.09);
+      }
+      .acard h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+      .acard p {
+        font-size: 0.77rem;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .btn-load {
+        margin-top: auto;
+        padding: 10px 0;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        width: 100%;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+      }
+      .btn-load:hover {
+        opacity: 0.82;
+        transform: scale(0.97);
+      }
+      .c-lc .btn-load {
+        background: rgba(212, 73, 106, 0.1);
+        color: var(--rose);
+      }
+      .c-cn .btn-load {
+        background: rgba(45, 143, 94, 0.1);
+        color: var(--green);
+      }
+      .c-ch .btn-load {
+        background: rgba(199, 106, 43, 0.1);
+        color: var(--amber);
+      }
+      .c-mt .btn-load {
+        background: rgba(42, 114, 168, 0.1);
+        color: var(--blue);
+      }
+      .c-rd .btn-load {
+        background: rgba(106, 79, 184, 0.1);
+        color: var(--lav);
+      }
+
+      /* status */
+      #status-box {
+        display: none;
+        text-align: center;
+        padding: 24px;
+        background: var(--white);
+        border-radius: var(--r);
+        box-shadow: var(--sh1);
+        width: 100%;
+        max-width: 380px;
+      }
+      .spin {
+        width: 30px;
+        height: 30px;
+        margin: 0 auto;
+        border: 3px solid var(--lav-m);
         border-top-color: var(--lav);
-        animation: spin 0.8s linear infinite;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
       }
       @keyframes spin {
         to {
           transform: rotate(360deg);
         }
       }
-      .loading-box p {
-        font-size: 0.95rem;
-        color: var(--text2);
-        font-weight: 500;
+      #status-txt {
+        margin-top: 10px;
+        font-size: 0.88rem;
+        color: var(--muted);
       }
 
-      /* ═══════════════════════════════════════
-   CARD DE QUESTÃO
-═══════════════════════════════════════ */
-      .q-card {
-        background: var(--white);
-        border-radius: 20px;
-        padding: 28px;
-        box-shadow: var(--sh);
-        border: 1px solid rgba(197, 184, 240, 0.14);
-        margin-bottom: 16px;
-        animation: slideUp 0.35s ease;
+      /* ── QUIZ ── */
+      #dyn {
+        display: none;
       }
-      @keyframes slideUp {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      .q-header {
+      .qwrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 32px 20px 120px;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        gap: 22px;
+        animation: up 0.4s both;
+      }
+      .qh {
+        display: flex;
+        flex-direction: column;
         gap: 10px;
-        margin-bottom: 16px;
       }
-      .q-num-badge {
-        font-family: "Playfair Display", serif;
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--muted);
-        display: flex;
+      .area-badge {
+        display: inline-flex;
         align-items: center;
-        gap: 8px;
-      }
-      .q-num-badge::before {
-        content: "";
-        display: block;
-        width: 20px;
-        height: 2px;
-        background: var(--lav);
-        border-radius: 1px;
-      }
-      .q-area-tag {
-        padding: 3px 12px;
-        border-radius: 14px;
-        font-size: 0.66rem;
+        padding: 5px 14px;
+        border-radius: 99px;
+        font-size: 0.7rem;
         font-weight: 700;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        width: fit-content;
       }
-      .tag-lc {
-        background: var(--rose-l);
-        color: #d4496a;
+      .b-lc {
+        background: rgba(212, 73, 106, 0.1);
+        color: var(--rose);
       }
-      .tag-cn {
-        background: var(--mint-l);
-        color: #2d8f5e;
+      .b-cn {
+        background: rgba(45, 143, 94, 0.1);
+        color: var(--green);
       }
-      .tag-ch {
-        background: var(--peach-l);
-        color: #c76a2b;
+      .b-ch {
+        background: rgba(199, 106, 43, 0.1);
+        color: var(--amber);
       }
-      .tag-mt {
-        background: var(--sky-l);
-        color: #2a72a8;
+      .b-mt {
+        background: rgba(42, 114, 168, 0.1);
+        color: var(--blue);
       }
-      .q-text {
-        font-size: 0.97rem;
-        line-height: 1.78;
-        color: var(--text);
-        margin-bottom: 20px;
+      .qtitle {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.35rem, 3.5vw, 2rem);
+        font-weight: 900;
+        line-height: 1.2;
       }
-      .q-options {
+      .qmeta {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      /* progress */
+      .prog-wrap {
         display: flex;
         flex-direction: column;
         gap: 8px;
       }
-      .opt-label {
+      .prog-row {
         display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 12px 16px;
-        border-radius: 12px;
-        border: 2px solid rgba(197, 184, 240, 0.25);
-        cursor: pointer;
-        transition: all 0.2s;
-        background: #fdfcff;
-      }
-      .opt-label:hover {
-        border-color: var(--lav);
-        background: var(--lav-l);
-        transform: translateX(4px);
-      }
-      .opt-label input[type="radio"] {
-        display: none;
-      }
-      .opt-label.selected {
-        border-color: var(--lav);
-        background: var(--lav-l);
-      }
-      .opt-letter {
-        width: 28px;
-        height: 28px;
-        border-radius: 7px;
-        background: rgba(197, 184, 240, 0.22);
-        color: var(--text2);
-        font-weight: 700;
-        font-size: 0.77rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        transition: all 0.2s;
-      }
-      .opt-label.selected .opt-letter {
-        background: var(--lav);
-        color: #fff;
-      }
-      .opt-text {
-        font-size: 0.88rem;
-        line-height: 1.6;
-        color: var(--text);
-        padding-top: 3px;
-      }
-
-      /* ═══════════════════════════════════════
-   BARRA DE AÇÃO INFERIOR
-═══════════════════════════════════════ */
-      .action-bar {
-        background: var(--white);
-        border-radius: 16px;
-        padding: 14px 20px;
-        box-shadow: var(--sh2);
-        display: flex;
-        align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        margin-top: 8px;
-        flex-wrap: wrap;
-      }
-      .action-bar-left {
-        font-size: 0.8rem;
+        font-size: 0.77rem;
         color: var(--muted);
         font-weight: 500;
       }
-      .action-bar-right {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-
-      /* ═══════════════════════════════════════
-   RESULTADO
-═══════════════════════════════════════ */
-      .result-card {
-        background: var(--white);
-        border-radius: 26px;
-        padding: 48px 38px;
-        max-width: 620px;
-        margin: 40px auto;
-        text-align: center;
-        box-shadow: var(--sh);
-        animation: pop 0.5s ease;
-      }
-      @keyframes pop {
-        from {
-          opacity: 0;
-          transform: scale(0.88);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-      .result-medal {
-        width: 90px;
-        height: 90px;
-        border-radius: 26px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 16px;
-      }
-      .result-title {
-        font-family: "Playfair Display", serif;
-        font-size: 2rem;
-        font-weight: 900;
-        margin-bottom: 6px;
-        background: linear-gradient(135deg, var(--lav), var(--rose));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .result-sub {
-        color: var(--text2);
-        font-size: 0.9rem;
-        margin-bottom: 28px;
-        line-height: 1.6;
-      }
-      .result-stats {
-        display: flex;
-        gap: 14px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-bottom: 32px;
-      }
-      .stat-box {
-        background: var(--cream);
-        border-radius: 16px;
-        padding: 18px 22px;
-        min-width: 120px;
-        flex: 1;
-      }
-      .stat-num {
-        font-family: "Playfair Display", serif;
-        font-size: 2.2rem;
-        font-weight: 900;
-        line-height: 1;
-        margin-bottom: 4px;
-      }
-      .stat-lbl {
-        font-size: 0.72rem;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-weight: 600;
-      }
-      .stat-ok .stat-num {
-        color: var(--ok);
-      }
-      .stat-err .stat-num {
-        color: var(--err);
-      }
-      .stat-time .stat-num {
-        color: #6a4fb8;
-        font-size: 1.6rem;
-      }
-      .perf-bar-wrap {
-        text-align: left;
-        margin-bottom: 22px;
-      }
-      .perf-bar-wrap label {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.77rem;
-        font-weight: 600;
-        margin-bottom: 4px;
-        color: var(--text2);
-      }
-      .perf-bg {
-        height: 10px;
-        background: #f0edf8;
-        border-radius: 5px;
+      .prog-track {
+        height: 8px;
+        background: rgba(197, 184, 240, 0.22);
+        border-radius: 99px;
         overflow: hidden;
       }
-      .perf-fill {
+      .prog-fill {
         height: 100%;
-        border-radius: 5px;
-        background: linear-gradient(90deg, var(--lav), var(--rose));
-        transition: width 1.2s ease;
-      }
-      .result-buttons {
-        display: flex;
-        gap: 12px;
-        justify-content: center;
-        flex-wrap: wrap;
+        background: linear-gradient(90deg, var(--lav), var(--lav-m));
+        border-radius: 99px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 0%;
       }
 
-      /* ═══════════════════════════════════════
-   REDAÇÃO
-═══════════════════════════════════════ */
-      .essay-layout {
-        display: grid;
-        grid-template-columns: 1fr 290px;
-        gap: 20px;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 24px;
-      }
-      .essay-main-card {
+      /* question card */
+      .qcard {
         background: var(--white);
-        border-radius: 20px;
-        padding: 28px;
-        box-shadow: var(--sh);
+        border-radius: var(--r);
+        padding: 26px;
+        box-shadow: var(--sh1);
+        border: 1px solid rgba(197, 184, 240, 0.15);
       }
-      .essay-h {
-        font-family: "Playfair Display", serif;
-        font-size: 1.5rem;
-        margin-bottom: 6px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: linear-gradient(135deg, var(--lav), var(--rose));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .essay-sub {
-        color: var(--text2);
-        font-size: 0.86rem;
-        margin-bottom: 18px;
-        line-height: 1.6;
-      }
-      .tema-box {
-        background: linear-gradient(135deg, var(--lav-l), var(--rose-l));
-        border-radius: 14px;
-        padding: 16px 18px;
-        margin-bottom: 18px;
-        border-left: 4px solid var(--lav);
-      }
-      .tema-label {
-        font-size: 0.68rem;
+      .qnum {
+        font-size: 0.67rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 1.5px;
+        letter-spacing: 2px;
         color: var(--lav);
-        margin-bottom: 6px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
-      .tema-text {
-        font-size: 0.97rem;
-        font-weight: 600;
+      .ytag {
+        background: var(--lav-l);
+        color: var(--lav);
+        font-size: 0.62rem;
+        padding: 2px 9px;
+        border-radius: 6px;
+        letter-spacing: 0.5px;
+      }
+      .dtag {
+        font-size: 0.62rem;
+        background: #f1f0f5;
+        color: var(--muted);
+        padding: 2px 9px;
+        border-radius: 6px;
+        letter-spacing: 0.3px;
+        text-transform: capitalize;
+      }
+      .qctx {
+        background: var(--cream);
+        border-left: 3px solid var(--lav-m);
+        border-radius: 0 10px 10px 0;
+        padding: 13px 16px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 16px;
+        white-space: pre-wrap;
+      }
+      .qctx img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin-top: 8px;
+      }
+      .qtext {
+        font-size: 0.96rem;
+        line-height: 1.78;
         color: var(--text);
-        line-height: 1.5;
+        margin-bottom: 20px;
+        white-space: pre-wrap;
       }
-      textarea.essay-ta {
-        width: 100%;
-        min-height: 320px;
-        padding: 16px;
-        border: 2px solid rgba(197, 184, 240, 0.3);
-        border-radius: 12px;
+      .opts {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 13px 15px;
+        border-radius: 13px;
+        border: 2px solid rgba(197, 184, 240, 0.2);
+        background: var(--cream);
+        cursor: pointer;
         font-family: "DM Sans", sans-serif;
+        font-size: 0.89rem;
+        color: var(--text);
+        line-height: 1.55;
+        width: 100%;
+        text-align: left;
+        transition: all 0.17s;
+        word-break: break-word;
+      }
+      .opt:hover:not([disabled]) {
+        border-color: var(--lav);
+        background: var(--lav-l);
+      }
+      .oletter {
+        min-width: 30px;
+        height: 30px;
+        background: rgba(106, 79, 184, 0.1);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--lav);
+        flex-shrink: 0;
+        transition: all 0.17s;
+      }
+      .opt.sel {
+        border-color: var(--lav);
+        background: var(--lav-l);
+      }
+      .opt.sel .oletter {
+        background: var(--lav);
+        color: #fff;
+      }
+      .opt.ok {
+        border-color: var(--green) !important;
+        background: var(--green-l) !important;
+      }
+      .opt.ok .oletter {
+        background: var(--green) !important;
+        color: #fff !important;
+      }
+      .opt.bad {
+        border-color: var(--rose) !important;
+        background: var(--rose-l) !important;
+      }
+      .opt.bad .oletter {
+        background: var(--rose) !important;
+        color: #fff !important;
+      }
+      .opt[disabled] {
+        cursor: not-allowed;
+      }
+      .fb {
+        margin-top: 13px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        display: none;
+      }
+      .fb.show {
+        display: block;
+        animation: up 0.3s;
+      }
+      .fb.ok {
+        background: var(--green-l);
+        color: #1a5c3a;
+        border-left: 3px solid var(--green);
+      }
+      .fb.bad {
+        background: var(--rose-l);
+        color: #8a2040;
+        border-left: 3px solid var(--rose);
+      }
+
+      /* footer quiz */
+      .qfooter {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(197, 184, 240, 0.2);
+        padding: 13px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-shadow: 0 -4px 20px rgba(106, 79, 184, 0.07);
+        z-index: 90;
+      }
+      .fscore {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--lav);
+        background: var(--lav-l);
+        padding: 7px 16px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .fbtns {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* buttons */
+      .btn {
+        padding: 11px 24px;
+        border-radius: 14px;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+      }
+      .btn:hover {
+        opacity: 0.88;
+        transform: scale(0.98);
+      }
+      .btn-p {
+        background: linear-gradient(135deg, var(--lav), #8b65d8);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(106, 79, 184, 0.28);
+      }
+      .btn-g {
+        background: transparent;
+        border: 2px solid var(--lav-m);
+        color: var(--lav);
+      }
+      .btn-g:hover {
+        background: var(--lav-l);
+      }
+
+      /* ── RESULT ── */
+      .rwrap {
+        max-width: 580px;
+        margin: 0 auto;
+        padding: 52px 20px 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        text-align: center;
+        animation: up 0.4s;
+      }
+      .remoji {
+        font-size: 4.5rem;
+        line-height: 1;
+      }
+      .rtitle {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        font-weight: 900;
+        line-height: 1.2;
+      }
+      .rnota {
+        font-family: "Playfair Display", serif;
+        font-size: 5.5rem;
+        font-weight: 900;
+        color: var(--lav);
+        line-height: 1;
+      }
+      .rsub {
         font-size: 0.93rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .rcard {
+        background: var(--white);
+        border-radius: var(--r);
+        padding: 24px;
+        width: 100%;
+        box-shadow: var(--sh2);
+      }
+      .rcard h4 {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-bottom: 14px;
+      }
+      .rgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 14px;
+      }
+      .ri {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+      }
+      .rl {
+        font-size: 0.68rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .rv {
+        font-size: 1.65rem;
+        font-weight: 800;
+      }
+      .g {
+        color: var(--green);
+      }
+      .r {
+        color: var(--rose);
+      }
+      .l {
+        color: var(--lav);
+      }
+
+      /* ── REDAÇÃO ── */
+      .redwrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 32px 20px 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        animation: up 0.4s;
+      }
+      .temabox {
+        background: linear-gradient(135deg, #1a0f42, #3b2680);
+        border-radius: var(--r);
+        padding: 28px;
+        color: #fff;
+      }
+      .temalbl {
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        opacity: 0.6;
+        margin-bottom: 10px;
+      }
+      .tematitle {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.15rem, 3vw, 1.7rem);
+        font-weight: 900;
+        line-height: 1.3;
+      }
+      .motis {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .moti {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 0.85rem;
+        line-height: 1.65;
+        opacity: 0.88;
+        border-left: 3px solid rgba(197, 184, 240, 0.35);
+      }
+      .edbox {
+        background: var(--white);
+        border-radius: var(--r);
+        padding: 24px;
+        box-shadow: var(--sh1);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .edmeta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .edmeta span {
+        font-size: 0.77rem;
+        color: var(--muted);
+      }
+      #wc {
+        font-size: 0.77rem;
+        color: var(--lav);
+        font-weight: 600;
+        background: var(--lav-l);
+        padding: 4px 12px;
+        border-radius: 99px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 360px;
+        border: 2px solid rgba(197, 184, 240, 0.26);
+        border-radius: 14px;
+        padding: 18px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
         line-height: 1.85;
         color: var(--text);
-        background: #fdfcff;
         resize: vertical;
         outline: none;
         transition: border-color 0.2s;
+        background: var(--cream);
       }
-      textarea.essay-ta:focus {
+      textarea:focus {
         border-color: var(--lav);
       }
-      .wcount {
-        font-size: 0.73rem;
-        color: var(--muted);
-        text-align: right;
-        margin-top: 4px;
-        margin-bottom: 14px;
-      }
-      .essay-side-card {
+      .iaload {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 36px;
         background: var(--white);
-        border-radius: 16px;
-        padding: 16px;
-        box-shadow: var(--sh2);
-        border-left: 4px solid var(--lav);
+        border-radius: var(--r);
+        box-shadow: var(--sh1);
       }
-      .essay-side-h {
+      .iaload p {
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .corbox {
+        background: var(--white);
+        border-radius: var(--r);
+        padding: 28px;
+        box-shadow: var(--sh2);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        animation: up 0.4s;
+      }
+      .corbox h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      .nfbox {
         display: flex;
         align-items: center;
-        gap: 7px;
-        font-size: 0.74rem;
-        font-weight: 700;
-        color: #6a4fb8;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 10px;
+        justify-content: center;
+        gap: 16px;
+        padding: 20px;
+        background: var(--lav-l);
+        border-radius: 14px;
       }
-      .essay-side-card ul {
-        list-style: none;
+      .nfnum {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--lav);
+        line-height: 1;
       }
-      .essay-side-card li {
-        font-size: 0.77rem;
-        color: var(--text2);
-        line-height: 1.55;
+      .nflbl {
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      .crit {
         display: flex;
-        gap: 6px;
-        margin-bottom: 5px;
+        flex-direction: column;
+        gap: 8px;
       }
-      .essay-side-card li::before {
-        content: "";
-        display: inline-block;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--lav);
-        flex-shrink: 0;
-        margin-top: 6px;
+      .crith {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+      .critn {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--lav);
+        background: var(--lav-l);
+        padding: 3px 12px;
+        border-radius: 99px;
+      }
+      .crittrack {
+        height: 6px;
+        background: rgba(197, 184, 240, 0.2);
+        border-radius: 99px;
+      }
+      .critfill {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--lav), var(--lav-m));
+        transition: width 0.6s;
+      }
+      .critcom {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .iadis {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-align: center;
+        padding-top: 8px;
+        border-top: 1px solid rgba(197, 184, 240, 0.2);
       }
 
-      /* ═══════════════════════════════════════
-   CONFETTI
-═══════════════════════════════════════ */
-      .cpiece {
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        animation: cfetti linear forwards;
-      }
-      @keyframes cfetti {
-        0% {
-          transform: translateY(-20px) rotate(0);
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(105vh) rotate(720deg);
-          opacity: 0;
-        }
+      /* notice */
+      .notice {
+        background: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        border-radius: 10px;
+        padding: 11px 16px;
+        font-size: 0.81rem;
+        color: #78350f;
       }
 
-      @media (max-width: 768px) {
-        .essay-layout {
-          grid-template-columns: 1fr;
+      /* markdown bold in context */
+      .qctx b,
+      .qctx strong {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      @media (max-width: 600px) {
+        .cards-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .qfooter {
+          flex-wrap: wrap;
         }
         header {
-          padding: 0 14px;
+          padding: 11px 16px;
         }
-        .result-card {
-          padding: 32px 20px;
-          margin: 20px;
+        .qcard {
+          padding: 20px 16px;
+        }
+      }
+      @media (max-width: 380px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -842,49 +1010,84 @@
     <!-- SPLASH -->
     <div id="splash">
       <div class="sp-logo">SimuENEM</div>
-      <div class="sp-year">Edição 2026</div>
+      <div class="sp-sub">Edição 2026</div>
       <div class="sp-bar"><div class="sp-fill"></div></div>
     </div>
 
     <!-- HEADER -->
     <header>
-      <div class="logo">
-        SimuENEM
-        <span>Edição 2026</span>
+      <div class="logo" onclick="goHome()">
+        SimuENEM <span>Questões oficiais ENEM</span>
       </div>
       <div class="timer-box" id="timerBox">
         <svg
-          width="15"
-          height="15"
+          width="14"
+          height="14"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#6a4fb8"
-          stroke-width="2"
+          stroke="var(--lav)"
+          stroke-width="2.2"
         >
           <circle cx="12" cy="12" r="10" />
           <polyline points="12 6 12 12 16 14" />
         </svg>
-        <span id="timer">00:00</span>
+        <span id="timerTxt">00:00</span>
       </div>
     </header>
 
     <!-- HOME -->
-    <div id="menuAreas">
-      <div>
-        <div class="home-title">Prepare-se para o ENEM com confiança</div>
-        <div class="home-sub" style="margin-top: 12px">
-          Simulado completo com 45 questões por área, cronômetro e redação.
-          Escolha uma área para começar.
+    <div id="home">
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+        "
+      >
+        <div class="home-title">
+          Simulado com questões<br />oficiais do ENEM
+        </div>
+        <div class="home-sub">
+          Selecione o ano, a área e clique em "Carregar Prova" para começar.
+        </div>
+      </div>
+
+      <div class="ano-box">
+        <div class="ano-box-row">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--lav)"
+            stroke-width="2"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <h3>Selecione o ano da prova</h3>
+        </div>
+        <select id="anoSel">
+          <option value="2023">📋 ENEM 2023</option>
+          <option value="2022">📋 ENEM 2022</option>
+          <option value="2021">📋 ENEM 2021</option>
+          <option value="2020">📋 ENEM 2020</option>
+          <option value="2019">📋 ENEM 2019</option>
+        </select>
+        <div class="ano-hint">
+          ⚡ Questões carregadas da API oficial enem.dev
         </div>
       </div>
 
       <div class="cards-grid">
-        <!-- Linguagens -->
-        <div class="area-card ac-lc" onclick="iniciarArea('Linguagens')">
-          <div class="card-icon">
+        <div class="acard c-lc">
+          <div class="acard-icon">
             <svg
-              width="28"
-              height="28"
+              width="26"
+              height="26"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#d4496a"
@@ -897,14 +1100,16 @@
             </svg>
           </div>
           <h3>Linguagens</h3>
-          <p>45 questões<br />Português · Literatura · Inglês</p>
+          <p>Português · Literatura · Inglês · Espanhol</p>
+          <button class="btn-load" onclick="loadProva('linguagens')">
+            📖 Carregar Prova
+          </button>
         </div>
-        <!-- Natureza -->
-        <div class="area-card ac-cn" onclick="iniciarArea('Natureza')">
-          <div class="card-icon">
+        <div class="acard c-cn">
+          <div class="acard-icon">
             <svg
-              width="28"
-              height="28"
+              width="26"
+              height="26"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#2d8f5e"
@@ -916,14 +1121,16 @@
             </svg>
           </div>
           <h3>Ciências da Natureza</h3>
-          <p>45 questões<br />Química · Física · Biologia</p>
+          <p>Química · Física · Biologia</p>
+          <button class="btn-load" onclick="loadProva('ciencias-natureza')">
+            🔬 Carregar Prova
+          </button>
         </div>
-        <!-- Humanas -->
-        <div class="area-card ac-ch" onclick="iniciarArea('Humanas')">
-          <div class="card-icon">
+        <div class="acard c-ch">
+          <div class="acard-icon">
             <svg
-              width="28"
-              height="28"
+              width="26"
+              height="26"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#c76a2b"
@@ -937,14 +1144,16 @@
             </svg>
           </div>
           <h3>Ciências Humanas</h3>
-          <p>45 questões<br />História · Geografia · Filosofia</p>
+          <p>História · Geografia · Filosofia · Sociologia</p>
+          <button class="btn-load" onclick="loadProva('ciencias-humanas')">
+            🌍 Carregar Prova
+          </button>
         </div>
-        <!-- Matemática -->
-        <div class="area-card ac-mt" onclick="iniciarArea('Matemática')">
-          <div class="card-icon">
+        <div class="acard c-mt">
+          <div class="acard-icon">
             <svg
-              width="28"
-              height="28"
+              width="26"
+              height="26"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#2a72a8"
@@ -956,14 +1165,16 @@
             </svg>
           </div>
           <h3>Matemática</h3>
-          <p>45 questões<br />Álgebra · Geometria · Estatística</p>
+          <p>Álgebra · Geometria · Estatística</p>
+          <button class="btn-load" onclick="loadProva('matematica')">
+            📐 Carregar Prova
+          </button>
         </div>
-        <!-- Redação -->
-        <div class="area-card ac-red" onclick="iniciarRedacao()">
-          <div class="card-icon">
+        <div class="acard c-rd">
+          <div class="acard-icon">
             <svg
-              width="28"
-              height="28"
+              width="26"
+              height="26"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#6a4fb8"
@@ -978,610 +1189,812 @@
             </svg>
           </div>
           <h3>Redação</h3>
-          <p>Tema dissertativo-argumentativo<br />Correção automática</p>
+          <p>Tema dissertativo-argumentativo<br />Correção automática por IA</p>
+          <button class="btn-load" onclick="startRedacao()">
+            ✍️ Escrever Redação
+          </button>
         </div>
       </div>
 
-      <div style="text-align: center">
-        <div class="home-note">
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--muted)"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <polyline points="12 6 12 12 16 14" />
-          </svg>
-          O cronômetro inicia ao clicar em uma área
-        </div>
+      <div id="status-box">
+        <div class="spin"></div>
+        <div id="status-txt">Carregando questões...</div>
+      </div>
+
+      <div
+        style="
+          font-size: 0.74rem;
+          color: var(--muted);
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        "
+      >
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="var(--muted)"
+          stroke-width="2"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        Clique em "Carregar Prova" para iniciar o simulado
       </div>
     </div>
 
-    <!-- CONTAINER DAS QUESTÕES / RESULTADO -->
-    <div id="questoesContainer"></div>
+    <!-- DYNAMIC AREA -->
+    <div id="dyn"></div>
 
     <script>
-      /* ═══════════════════════════════════════
-   SVG helpers
-═══════════════════════════════════════ */
-      const SVG = {
-        check: (c = "#fff", s = 16) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`,
-        arrow: (c = "currentColor", s = 14) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`,
-        back: (c = "currentColor", s = 14) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>`,
-        star: (c = "#f59e0b", s = 46) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-        book: (c = "#c5b8f0", s = 46) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-        reload: (c = "#fff", s = 16) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
-        clock: (c = "#6a4fb8", s = 15) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-        pen: (c = "#fff", s = 16) =>
-          `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
-      };
+      /* ═══════════ GLOBALS ═══════════ */
+      let timerIv = null,
+        secs = 0;
+      let questions = [],
+        answers = [],
+        correct = [],
+        areaKey = "";
 
-      /* ═══════════════════════════════════════
-   AREA CONFIG
-═══════════════════════════════════════ */
-      const AREA_CFG = {
-        Linguagens: {
-          cat: 9,
-          tag: "tag-lc",
-          label: "Linguagens",
-          cor: "#d4496a",
-        },
-        Natureza: {
-          cat: 17,
-          tag: "tag-cn",
-          label: "Ciências da Natureza",
-          cor: "#2d8f5e",
-        },
-        Humanas: {
-          cat: 23,
-          tag: "tag-ch",
-          label: "Ciências Humanas",
-          cor: "#c76a2b",
-        },
-        Matemática: {
-          cat: 19,
-          tag: "tag-mt",
-          label: "Matemática",
-          cor: "#2a72a8",
-        },
-      };
+      const $ = (id) => document.getElementById(id);
+      const show = (id) => ($(id).style.display = "");
+      const hide = (id) => ($(id).style.display = "none");
 
-      /* ═══════════════════════════════════════
-   ESTADO GLOBAL
-═══════════════════════════════════════ */
-      let timerInterval = null;
-      let segundos = 0;
-      let questoesAtuais = [];
-      let respostasCorretas = [];
-      let respostasUsuario = [];
-      let areaAtual = "";
+      /* ═══════════ SPLASH ═══════════ */
+      window.addEventListener("load", () => {
+        setTimeout(() => $("splash").classList.add("out"), 2000);
+      });
 
-      /* ═══════════════════════════════════════
-   SPLASH
-═══════════════════════════════════════ */
-      setTimeout(() => {
-        document.getElementById("splash").classList.add("hide");
-        setTimeout(
-          () => (document.getElementById("splash").style.display = "none"),
-          750,
-        );
-      }, 2100);
-
-      /* ═══════════════════════════════════════
-   CRONÔMETRO
-═══════════════════════════════════════ */
-      function iniciarCronometro() {
-        segundos = 0;
-        clearInterval(timerInterval);
-        const box = document.getElementById("timerBox");
-        box.style.display = "flex";
-        box.classList.remove("warn");
-
-        timerInterval = setInterval(() => {
-          segundos++;
-          const m = String(Math.floor(segundos / 60)).padStart(2, "0");
-          const s = String(segundos % 60).padStart(2, "0");
-          document.getElementById("timer").textContent = `${m}:${s}`;
-          // aviso após 1h
-          if (segundos >= 3600) box.classList.add("warn");
+      /* ═══════════ TIMER ═══════════ */
+      function startTimer() {
+        secs = 0;
+        clearInterval(timerIv);
+        $("timerBox").classList.add("on");
+        timerIv = setInterval(() => {
+          secs++;
+          const f = fmt(secs);
+          $("timerTxt").textContent = f;
+          const fs = $("footerScore");
+          if (fs) fs.textContent = "⏱ " + f;
         }, 1000);
       }
 
-      function pararCronometro() {
-        clearInterval(timerInterval);
+      function stopTimer() {
+        clearInterval(timerIv);
+        $("timerBox").classList.remove("on");
       }
 
-      function tempoFormatado() {
-        const m = String(Math.floor(segundos / 60)).padStart(2, "0");
-        const s = String(segundos % 60).padStart(2, "0");
-        return `${m}:${s}`;
-      }
-
-      /* ═══════════════════════════════════════
-   HELPERS
-═══════════════════════════════════════ */
-      function esconderHome() {
-        document.getElementById("menuAreas").style.display = "none";
-      }
-
-      function mostrarHome() {
-        document.getElementById("menuAreas").style.display = "flex";
-        document.getElementById("questoesContainer").innerHTML = "";
-        document.getElementById("timerBox").style.display = "none";
-        document.getElementById("timer").textContent = "00:00";
-      }
-
-      function decode(str) {
-        const el = document.createElement("textarea");
-        el.innerHTML = str;
-        return el.value;
-      }
-
-      /* ═══════════════════════════════════════
-   SELECIONAR ALTERNATIVA
-═══════════════════════════════════════ */
-      function selecionarOpt(qIdx, valor) {
-        respostasUsuario[qIdx] = valor;
-        // visual
-        document.querySelectorAll(`[data-q="${qIdx}"]`).forEach((el) => {
-          el.classList.remove("selected");
-          el.querySelector(".opt-letter").style.background = "";
-          el.querySelector(".opt-letter").style.color = "";
-        });
-        const sel = document.querySelector(
-          `[data-q="${qIdx}"][data-v="${CSS.escape(valor)}"]`,
+      function fmt(s) {
+        return (
+          String(Math.floor(s / 60)).padStart(2, "0") +
+          ":" +
+          String(s % 60).padStart(2, "0")
         );
-        if (sel) {
-          sel.classList.add("selected");
-          // atualizar contador respondidas
-          atualizarContador();
-        }
       }
 
-      function atualizarContador() {
-        const respondidas = respostasUsuario.filter((r) => r !== null).length;
-        const el = document.getElementById("respondidas-count");
-        if (el)
-          el.textContent = `${respondidas} de ${questoesAtuais.length} respondidas`;
+      /* ═══════════ HOME ═══════════ */
+      function goHome() {
+        stopTimer();
+        show("home");
+        hide("dyn");
+        $("dyn").innerHTML = "";
       }
 
-      /* ═══════════════════════════════════════
-   INICIAR ÁREA (Open Trivia DB)
-═══════════════════════════════════════ */
-      async function iniciarArea(area) {
-        esconderHome();
-        iniciarCronometro();
-        areaAtual = area;
+      /* ═══════════ ÁREA MAP ═══════════ */
+      const AREA_NAMES = {
+        linguagens: "Linguagens e Códigos",
+        "ciencias-natureza": "Ciências da Natureza",
+        "ciencias-humanas": "Ciências Humanas",
+        matematica: "Matemática",
+      };
+      const BADGE = {
+        linguagens: "b-lc",
+        "ciencias-natureza": "b-cn",
+        "ciencias-humanas": "b-ch",
+        matematica: "b-mt",
+      };
 
-        const container = document.getElementById("questoesContainer");
+      /* ═══════════ BANCOS DE QUESTÕES POR ÁREA ═══════════ */
+      const DEMO_QUESTIONS = {
+        linguagens: [
+          {
+            context:
+              'O poema "Canção do Exílio" de Gonçalves Dias expressa o sentimento de saudade da pátria.',
+            alternativesIntroduction:
+              'Qual figura de linguagem predomina no verso "Minha terra tem palmeiras, onde canta o sabiá"?',
+            alternatives: [
+              { letter: "A", text: "Metáfora" },
+              { letter: "B", text: "Metonímia" },
+              { letter: "C", text: "Prosopopeia" },
+              { letter: "D", text: "Hipérbole" },
+              { letter: "E", text: "Eufemismo" },
+            ],
+            correctAlternative: "A",
+            discipline: "Linguagens",
+            year: "2023",
+          },
+          {
+            context:
+              "O Modernismo brasileiro, com a Semana de Arte Moderna de 1922, rompeu com o academicismo.",
+            alternativesIntroduction:
+              "Qual autor é considerado o principal representante da primeira fase do Modernismo no Brasil?",
+            alternatives: [
+              { letter: "A", text: "Machado de Assis" },
+              { letter: "B", text: "José de Alencar" },
+              { letter: "C", text: "Mário de Andrade" },
+              { letter: "D", text: "Castro Alves" },
+              { letter: "E", text: "Gregório de Matos" },
+            ],
+            correctAlternative: "C",
+            discipline: "Linguagens",
+            year: "2022",
+          },
+          {
+            context:
+              "A charge como gênero textual utiliza humor e ironia para criticar aspectos sociais.",
+            alternativesIntroduction:
+              "Qual é a principal característica da charge?",
+            alternatives: [
+              { letter: "A", text: "Apresentar apenas informações técnicas" },
+              { letter: "B", text: "Usar humor para fazer crítica social" },
+              { letter: "C", text: "Narrar fatos históricos" },
+              { letter: "D", text: "Descrever paisagens" },
+              { letter: "E", text: "Apresentar dados estatísticos" },
+            ],
+            correctAlternative: "B",
+            discipline: "Linguagens",
+            year: "2023",
+          },
+          {
+            context:
+              "A língua portuguesa sofre variações regionais em todo o território nacional.",
+            alternativesIntroduction:
+              "Como é chamado o estudo das variações linguísticas de uma língua?",
+            alternatives: [
+              { letter: "A", text: "Fonologia" },
+              { letter: "B", text: "Morfologia" },
+              { letter: "C", text: "Sintaxe" },
+              { letter: "D", text: "Dialetologia" },
+              { letter: "E", text: "Semântica" },
+            ],
+            correctAlternative: "D",
+            discipline: "Linguagens",
+            year: "2021",
+          },
+          {
+            context:
+              "A literatura brasileira possui diferentes escolas literárias.",
+            alternativesIntroduction:
+              "O Arcadismo no Brasil é caracterizado por:",
+            alternatives: [
+              { letter: "A", text: "Nacionalismo e indianismo" },
+              { letter: "B", text: "Bucolismo e valorização da vida simples" },
+              { letter: "C", text: "Urbanização e crítica social" },
+              { letter: "D", text: "Religiosidade e misticismo" },
+              { letter: "E", text: "Terror e romantismo" },
+            ],
+            correctAlternative: "B",
+            discipline: "Linguagens",
+            year: "2020",
+          },
+        ],
+        "ciencias-natureza": [
+          {
+            context:
+              "A fotossíntese é um processo fundamental para a vida na Terra.",
+            alternativesIntroduction:
+              "Qual é a principal função da fotossíntese?",
+            alternatives: [
+              { letter: "A", text: "Produção de oxigênio e glicose" },
+              { letter: "B", text: "Produção de água e gás carbônico" },
+              { letter: "C", text: "Produção de energia nuclear" },
+              { letter: "D", text: "Produção de ozônio" },
+              { letter: "E", text: "Produção de nitrogênio" },
+            ],
+            correctAlternative: "A",
+            discipline: "Ciências da Natureza",
+            year: "2023",
+          },
+          {
+            context: "As leis de Newton explicam o movimento dos corpos.",
+            alternativesIntroduction:
+              "A Primeira Lei de Newton, também conhecida como Lei da Inércia, afirma que:",
+            alternatives: [
+              { letter: "A", text: "Força é igual a massa vezes aceleração" },
+              {
+                letter: "B",
+                text: "Ação e reação têm mesma intensidade e direção",
+              },
+              {
+                letter: "C",
+                text: "Um corpo tende a permanecer em seu estado de movimento",
+              },
+              { letter: "D", text: "A energia nunca se cria ou se destrói" },
+              { letter: "E", text: "A gravidade atrai todos os corpos" },
+            ],
+            correctAlternative: "C",
+            discipline: "Ciências da Natureza",
+            year: "2022",
+          },
+          {
+            context: "A tabela periódica organiza os elementos químicos.",
+            alternativesIntroduction:
+              "Os elementos da família dos metais alcalinos estão localizados na:",
+            alternatives: [
+              { letter: "A", text: "Família 1" },
+              { letter: "B", text: "Família 2" },
+              { letter: "C", text: "Família 17" },
+              { letter: "D", text: "Família 18" },
+              { letter: "E", text: "Família 3" },
+            ],
+            correctAlternative: "A",
+            discipline: "Ciências da Natureza",
+            year: "2023",
+          },
+          {
+            context:
+              "A cadeia alimentar representa a transferência de energia nos ecossistemas.",
+            alternativesIntroduction:
+              "Os organismos produtores são aqueles que:",
+            alternatives: [
+              { letter: "A", text: "Se alimentam de outros organismos" },
+              { letter: "B", text: "Produzem seu próprio alimento" },
+              { letter: "C", text: "Decompõem matéria orgânica" },
+              { letter: "D", text: "São parasitas" },
+              { letter: "E", text: "Vivem no ambiente aquático" },
+            ],
+            correctAlternative: "B",
+            discipline: "Ciências da Natureza",
+            year: "2021",
+          },
+          {
+            context: "A química orgânica estuda compostos de carbono.",
+            alternativesIntroduction:
+              "Qual desses compostos é um hidrocarboneto?",
+            alternatives: [
+              { letter: "A", text: "Álcool" },
+              { letter: "B", text: "Éter" },
+              { letter: "C", text: "Metano" },
+              { letter: "D", text: "Ácido" },
+              { letter: "E", text: "Éster" },
+            ],
+            correctAlternative: "C",
+            discipline: "Ciências da Natureza",
+            year: "2020",
+          },
+        ],
+        "ciencias-humanas": [
+          {
+            context: "A Revolução Francesa foi um marco na história ocidental.",
+            alternativesIntroduction: "Qual foi o lema da Revolução Francesa?",
+            alternatives: [
+              { letter: "A", text: "Paz e Amor" },
+              { letter: "B", text: "Trabalho e Progresso" },
+              { letter: "C", text: "Liberdade, Igualdade, Fraternidade" },
+              { letter: "D", text: "Ordem e Progresso" },
+              { letter: "E", text: "Pátria e Família" },
+            ],
+            correctAlternative: "C",
+            discipline: "Ciências Humanas",
+            year: "2023",
+          },
+          {
+            context:
+              "O conceito de cidadania está relacionado à participação política.",
+            alternativesIntroduction:
+              "Na Grécia Antiga, eram considerados cidadãos:",
+            alternatives: [
+              { letter: "A", text: "Todos os moradores da cidade" },
+              {
+                letter: "B",
+                text: "Homens livres, maiores de idade e filhos de atenienses",
+              },
+              { letter: "C", text: "Mulheres e crianças" },
+              { letter: "D", text: "Escravos e estrangeiros" },
+              { letter: "E", text: "Apenas os filósofos" },
+            ],
+            correctAlternative: "B",
+            discipline: "Ciências Humanas",
+            year: "2022",
+          },
+          {
+            context:
+              "A globalização intensificou as relações econômicas mundiais.",
+            alternativesIntroduction:
+              "Um dos principais efeitos da globalização é:",
+            alternatives: [
+              { letter: "A", text: "O isolamento dos países" },
+              { letter: "B", text: "A homogeneização cultural" },
+              { letter: "C", text: "O fortalecimento de culturas locais" },
+              { letter: "D", text: "A diminuição do comércio" },
+              { letter: "E", text: "O fim das redes sociais" },
+            ],
+            correctAlternative: "B",
+            discipline: "Ciências Humanas",
+            year: "2023",
+          },
+          {
+            context: "A sociologia estuda a sociedade e suas estruturas.",
+            alternativesIntroduction: "Émile Durkheim é conhecido por estudar:",
+            alternatives: [
+              { letter: "A", text: "A mais-valia" },
+              { letter: "B", text: "A ação social" },
+              { letter: "C", text: "O fato social" },
+              { letter: "D", text: "A luta de classes" },
+              { letter: "E", text: "A mais-valia" },
+            ],
+            correctAlternative: "C",
+            discipline: "Ciências Humanas",
+            year: "2021",
+          },
+          {
+            context: "A filosofia busca compreender a existência humana.",
+            alternativesIntroduction:
+              'A frase "Só sei que nada sei" é atribuída a:',
+            alternatives: [
+              { letter: "A", text: "Platão" },
+              { letter: "B", text: "Aristóteles" },
+              { letter: "C", text: "Sócrates" },
+              { letter: "D", text: "Descartes" },
+              { letter: "E", text: "Kant" },
+            ],
+            correctAlternative: "C",
+            discipline: "Ciências Humanas",
+            year: "2020",
+          },
+        ],
+        matematica: [
+          {
+            context: "",
+            alternativesIntroduction:
+              "Qual é o valor de x na equação 2x + 5 = 15?",
+            alternatives: [
+              { letter: "A", text: "3" },
+              { letter: "B", text: "4" },
+              { letter: "C", text: "5" },
+              { letter: "D", text: "6" },
+              { letter: "E", text: "7" },
+            ],
+            correctAlternative: "C",
+            discipline: "Matemática",
+            year: "2023",
+          },
+          {
+            context: "",
+            alternativesIntroduction:
+              "Uma pizza foi dividida em 8 fatias iguais. Se João comeu 3 fatias, qual fração representa o que sobrou?",
+            alternatives: [
+              { letter: "A", text: "3/8" },
+              { letter: "B", text: "5/8" },
+              { letter: "C", text: "1/2" },
+              { letter: "D", text: "1/4" },
+              { letter: "E", text: "1/8" },
+            ],
+            correctAlternative: "B",
+            discipline: "Matemática",
+            year: "2022",
+          },
+          {
+            context: "",
+            alternativesIntroduction:
+              "Qual é a área de um quadrado com lado medindo 5 cm?",
+            alternatives: [
+              { letter: "A", text: "10 cm²" },
+              { letter: "B", text: "15 cm²" },
+              { letter: "C", text: "20 cm²" },
+              { letter: "D", text: "25 cm²" },
+              { letter: "E", text: "30 cm²" },
+            ],
+            correctAlternative: "D",
+            discipline: "Matemática",
+            year: "2023",
+          },
+          {
+            context: "",
+            alternativesIntroduction:
+              "Em uma progressão aritmética (PA) onde o primeiro termo é 2 e a razão é 3, qual é o quinto termo?",
+            alternatives: [
+              { letter: "A", text: "11" },
+              { letter: "B", text: "14" },
+              { letter: "C", text: "17" },
+              { letter: "D", text: "20" },
+              { letter: "E", text: "23" },
+            ],
+            correctAlternative: "B",
+            discipline: "Matemática",
+            year: "2021",
+          },
+          {
+            context: "",
+            alternativesIntroduction:
+              "Qual é a probabilidade de sair um número par no lançamento de um dado de 6 faces?",
+            alternatives: [
+              { letter: "A", text: "1/6" },
+              { letter: "B", text: "1/3" },
+              { letter: "C", text: "1/2" },
+              { letter: "D", text: "2/3" },
+              { letter: "E", text: "5/6" },
+            ],
+            correctAlternative: "C",
+            discipline: "Matemática",
+            year: "2020",
+          },
+        ],
+      };
 
-        container.innerHTML = `
-    <div class="loading-box">
-      <div class="spinner"></div>
-      <p>Carregando questões ENEM...</p>
-    </div>`;
+      /* ═══════════ LOAD PROVA ═══════════ */
+      async function loadProva(area) {
+        areaKey = area;
+        const ano = $("anoSel").value;
+
+        // Mostra status de carregamento
+        $("status-box").style.display = "flex";
+        $("status-txt").textContent =
+          `Buscando questões de ${AREA_NAMES[area]} — ENEM ${ano}…`;
 
         try {
-          const resp = await fetch(
-            "https://api.enem.dev/v1/exams/2023/questions",
-          );
-          const data = await resp.json();
+          // Tentativa de carregar da API
+          const url = `https://api.enem.dev/v1/exams/${ano}/questions?discipline=${area}&limit=10&offset=0`;
+          console.log("Carregando da API:", url);
 
-          const todasQuestoes = data.questions;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-          // FILTRAR POR ÁREA
-          const mapa = {
-            Linguagens: "linguagens",
-            Natureza: "ciencias-natureza",
-            Humanas: "ciencias-humanas",
-            Matemática: "matematica",
-          };
+          const data = await res.json();
+          const qs = (data.questions || data || []).slice(0, 10);
 
-          questoesAtuais = todasQuestoes
-            .filter((q) => q.discipline === mapa[area])
-            .slice(0, 45);
+          if (!qs.length) throw new Error("Nenhuma questão encontrada");
 
-          respostasUsuario = new Array(questoesAtuais.length).fill(null);
-          respostasCorretas = questoesAtuais.map((q) => q.correctAlternative);
+          questions = qs;
+          correct = qs.map((q) => q.correctAlternative);
+          answers = new Array(qs.length).fill(null);
 
-          let html = "";
-
-          questoesAtuais.forEach((q, idx) => {
-            const letters = ["A", "B", "C", "D", "E"];
-
-            const optsHtml = q.alternatives
-              .map(
-                (alt, ai) => `
-        <div class="opt-label" data-q="${idx}" data-v="${alt.letter}" onclick="selecionarOpt(${idx}, '${alt.letter}')">
-          <div class="opt-letter">${letters[ai]}</div>
-          <div class="opt-text">${alt.text}</div>
-        </div>
-      `,
-              )
-              .join("");
-
-            html += `
-        <div class="q-card">
-          <div class="q-header">
-            <div class="q-num-badge">Questão ${idx + 1}</div>
-          </div>
-          <div class="q-text">${q.context}</div>
-          <div class="q-options">${optsHtml}</div>
-        </div>
-      `;
-          });
-
-          container.innerHTML = `
-      <div style="max-width:900px;margin:0 auto;padding:24px">
-        ${html}
-        <div class="action-bar">
-          <span class="action-bar-left" id="respondidas-count">0 de ${questoesAtuais.length} respondidas</span>
-          <div class="action-bar-right">
-            <button class="btn btn-ghost" onclick="voltarInicio()">Voltar</button>
-            <button class="btn btn-green" onclick="finalizarProva()">Finalizar</button>
-          </div>
-        </div>
-      </div>
-    `;
+          $("status-box").style.display = "none";
+          renderProva(area, ano, false);
         } catch (e) {
-          container.innerHTML = `
-      <div class="loading-box">
-        <p style="color:red">Erro ao carregar API ENEM</p>
-        <button onclick="voltarInicio()">Voltar</button>
-      </div>`;
+          console.error("Erro ao carregar da API:", e);
+          $("status-box").style.display = "none";
+          // Carrega questões específicas da área
+          loadDemoByArea(area, ano);
         }
       }
-      /* ═══════════════════════════════════════
-   FINALIZAR PROVA
-═══════════════════════════════════════ */
-      function finalizarProva() {
-        pararCronometro();
-        const tempo = tempoFormatado();
 
-        let acertos = 0;
-        questoesAtuais.forEach((_, i) => {
-          if (respostasUsuario[i] === respostasCorretas[i]) acertos++;
-        });
+      /* ═══════════ CARREGA QUESTÕES DEMO POR ÁREA ═══════════ */
+      function loadDemoByArea(area, ano) {
+        // Pega as questões específicas da área selecionada
+        const bank = DEMO_QUESTIONS[area] || DEMO_QUESTIONS["linguagens"];
 
-        const erros = questoesAtuais.length - acertos;
-        const pct = Math.round((acertos / questoesAtuais.length) * 100);
+        // Atualiza o ano para o selecionado
+        questions = bank.map((q) => ({
+          ...q,
+          year: ano,
+        }));
 
-        // medal
-        let medalBg, medalSvg, medalTitle, medalSub;
-        if (pct >= 80) {
-          medalBg = "linear-gradient(135deg,#fff8e0,#ffefc0)";
-          medalSvg = SVG.star("#f59e0b");
-          medalTitle = "Excelente!";
-          medalSub = "Performance acima da média — parabéns!";
-        } else if (pct >= 60) {
-          medalBg = "linear-gradient(135deg,#f0f4ff,#dde8ff)";
-          medalSvg = SVG.star("#6366f1");
-          medalTitle = "Muito Bom!";
-          medalSub = "Continue praticando e você vai arrasar!";
-        } else if (pct >= 40) {
-          medalBg = "linear-gradient(135deg,#f0fff4,#d0f5e0)";
-          medalSvg = SVG.star("#10b981");
-          medalTitle = "Bom Esforço!";
-          medalSub = "Revise os conteúdos e tente novamente.";
-        } else {
-          medalBg = "linear-gradient(135deg,var(--lav-l),var(--rose-l))";
-          medalSvg = SVG.book();
-          medalTitle = "Continue Estudando!";
-          medalSub = "Cada tentativa é um passo a mais!";
-        }
+        correct = questions.map((q) => q.correctAlternative);
+        answers = new Array(questions.length).fill(null);
 
-        const cfg = AREA_CFG[areaAtual];
-
-        document.getElementById("questoesContainer").innerHTML = `
-    <div class="result-card">
-      <div class="result-medal" style="background:${medalBg}">${medalSvg}</div>
-      <div class="result-title">${medalTitle}</div>
-      <div class="result-sub">${medalSub}</div>
-
-      <div class="result-stats">
-        <div class="stat-box stat-ok">
-          <div class="stat-num">${acertos}</div>
-          <div class="stat-lbl">Acertos</div>
-        </div>
-        <div class="stat-box stat-err">
-          <div class="stat-num">${erros}</div>
-          <div class="stat-lbl">Erros</div>
-        </div>
-        <div class="stat-box stat-time">
-          <div class="stat-num">${tempo}</div>
-          <div class="stat-lbl">Tempo</div>
-        </div>
-      </div>
-
-      <div class="perf-bar-wrap">
-        <label>
-          <span>${cfg?.label || areaAtual}</span>
-          <span>${pct}%</span>
-        </label>
-        <div class="perf-bg">
-          <div class="perf-fill" id="pf-bar" style="width:0%"></div>
-        </div>
-      </div>
-
-      <div class="result-buttons">
-        <button class="btn btn-primary" onclick="voltarInicio()">
-          ${SVG.reload()} Novo Simulado
-        </button>
-        <button class="btn btn-ghost" onclick="iniciarArea('${areaAtual}')">
-          ${SVG.arrow()} Tentar Novamente
-        </button>
-      </div>
-    </div>`;
-
-        // animação barra
-        setTimeout(() => {
-          const bar = document.getElementById("pf-bar");
-          if (bar) bar.style.width = pct + "%";
-        }, 100);
-
-        lancarConfetti();
+        renderProva(area, ano, true);
       }
 
-      /* ═══════════════════════════════════════
-   REDAÇÃO
-═══════════════════════════════════════ */
-      async function iniciarRedacao() {
-        esconderHome();
-        iniciarCronometro();
-        const container = document.getElementById("questoesContainer");
-
-        container.innerHTML = `<div class="loading-box"><div class="spinner"></div><p>Carregando tema…</p></div>`;
-
-        let tema =
-          "Desafios contemporâneos para a democratização do acesso à educação de qualidade no Brasil";
-
-        try {
-          const resp = await fetch(
-            "https://brasilapi.com.br/api/feriados/v1/2024",
-          );
-          const data = await resp.json();
-          if (data && data.length) {
-            const item = data[Math.floor(Math.random() * data.length)];
-            tema = `Desafios contemporâneos relacionados a "${item.name}" na sociedade brasileira`;
-          }
-        } catch (e) {
-          /* usa tema padrão */
-        }
-
-        container.innerHTML = `
-    <div class="essay-layout">
-      <div class="essay-main-card">
-        <div class="essay-h">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c5b8f0" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          Redação ENEM 2026
-        </div>
-        <p class="essay-sub">Leia o tema com atenção e escreva seu texto dissertativo-argumentativo. Apresente uma proposta de intervenção detalhada.</p>
-        <div class="tema-box">
-          <div class="tema-label">Tema da Redação</div>
-          <div class="tema-text">${tema}</div>
-        </div>
-        <textarea class="essay-ta" id="textoRedacao" placeholder="Escreva sua redação aqui…
-
-Lembre-se da estrutura:
-• Introdução: apresente o problema e sua tese
-• Desenvolvimento 1: argumento com repertório sociocultural
-• Desenvolvimento 2: aprofundamento com causas/consequências
-• Conclusão: proposta de intervenção (Agente · Ação · Modo · Finalidade)"></textarea>
-        <div class="wcount" id="wcount">0 palavras · 0 linhas</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-green" onclick="corrigirRedacao()">
-            ${SVG.check()} Finalizar Redação
-          </button>
-          <button class="btn btn-ghost" onclick="voltarInicio()">
-            ${SVG.back()} Voltar
-          </button>
-        </div>
-      </div>
-      <div class="essay-side-card">
-        <div class="essay-side-h">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6a4fb8" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Dicas ENEM
-        </div>
-        <ul>
-          <li>Apresente tese clara na introdução</li>
-          <li>Dois parágrafos de desenvolvimento com argumentos distintos</li>
-          <li>Use repertório sociocultural: dados, leis, filósofos, autores</li>
-          <li>Proposta completa: Agente · Ação · Modo · Finalidade · Detalhamento</li>
-          <li>Respeite os Direitos Humanos</li>
-          <li>Entre 250 e ~30 linhas</li>
-          <li>Evite rasuras — use pontuação correta</li>
-        </ul>
-      </div>
-    </div>`;
-
-        // contador de palavras
-        document
-          .getElementById("textoRedacao")
-          .addEventListener("input", (e) => {
-            const v = e.target.value;
-            const w = v.trim() ? v.trim().split(/\s+/).length : 0;
-            const l = v.split("\n").length;
-            document.getElementById("wcount").textContent =
-              `${w} palavras · ${l} linhas`;
-          });
-      }
-
-      /* ═══════════════════════════════════════
-   CORRIGIR REDAÇÃO
-═══════════════════════════════════════ */
-      function corrigirRedacao() {
-        pararCronometro();
-        const texto = document.getElementById("textoRedacao")?.value || "";
-        const tempo = tempoFormatado();
-        const palavras = texto.trim() ? texto.trim().split(/\s+/).length : 0;
-        const paragrafos = texto
-          .split("\n")
-          .filter((p) => p.trim() !== "").length;
-        const conectivos = [
-          "portanto",
-          "além disso",
-          "porém",
-          "todavia",
-          "assim",
-          "dessa forma",
-          "no entanto",
-          "contudo",
-          "ademais",
-          "outrossim",
-        ];
-        const usouConectivo = conectivos.some((c) =>
-          texto.toLowerCase().includes(c),
-        );
-        const temProposta =
-          /ação|governo|estado|ministério|deve|proposta|intervenção|medida|política/i.test(
-            texto,
-          );
-
-        let nota = 0;
-        if (palavras >= 250) nota += 400;
-        else if (palavras >= 150) nota += 250;
-        else nota += 100;
-        if (paragrafos >= 4) nota += 300;
-        else if (paragrafos >= 3) nota += 200;
-        if (usouConectivo) nota += 150;
-        if (temProposta) nota += 150;
-        nota = Math.min(nota, 1000);
-
-        const pct = Math.round((nota / 1000) * 100);
-
-        let medalBg, medalSvg, medalTitle, medalSub;
-        if (nota >= 800) {
-          medalBg = "linear-gradient(135deg,#fff8e0,#ffefc0)";
-          medalSvg = SVG.star("#f59e0b");
-          medalTitle = "Redação Excelente!";
-          medalSub = "Parabéns pela escrita estruturada e argumentada!";
-        } else if (nota >= 600) {
-          medalBg = "linear-gradient(135deg,#f0f4ff,#dde8ff)";
-          medalSvg = SVG.star("#6366f1");
-          medalTitle = "Boa Redação!";
-          medalSub = "Você está no caminho certo — continue praticando!";
-        } else {
-          medalBg = "linear-gradient(135deg,var(--lav-l),var(--rose-l))";
-          medalSvg = SVG.pen();
-          medalTitle = "Continue Praticando!";
-          medalSub = "Revise a estrutura e acrescente mais argumentos.";
-        }
-
-        const comps = [
-          {
-            label: "Norma Padrão",
-            val: palavras >= 200 ? 200 : palavras >= 100 ? 140 : 80,
-          },
-          { label: "Compreensão do Tema", val: paragrafos >= 3 ? 180 : 120 },
-          {
-            label: "Organização dos Argumentos",
-            val: usouConectivo ? 180 : 120,
-          },
-          {
-            label: "Mecanismos Linguísticos",
-            val: palavras >= 200 && usouConectivo ? 200 : 140,
-          },
-          { label: "Proposta de Intervenção", val: temProposta ? 200 : 100 },
-        ];
-
-        document.getElementById("questoesContainer").innerHTML = `
-    <div class="result-card" style="max-width:680px">
-      <div class="result-medal" style="background:${medalBg}">${medalSvg}</div>
-      <div class="result-title">${medalTitle}</div>
-      <div class="result-sub">${medalSub}</div>
-
-      <div class="result-stats" style="margin-bottom:20px">
-        <div class="stat-box stat-ok">
-          <div class="stat-num" style="font-size:2.5rem">${nota}</div>
-          <div class="stat-lbl">Nota / 1000</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" style="color:var(--lav)">${palavras}</div>
-          <div class="stat-lbl">Palavras</div>
-        </div>
-        <div class="stat-box stat-time">
-          <div class="stat-num">${tempo}</div>
-          <div class="stat-lbl">Tempo</div>
-        </div>
-      </div>
-
-      <div style="text-align:left;margin-bottom:22px">
-        ${comps
-          .map(
-            (c) => `
-          <div class="perf-bar-wrap" style="margin-bottom:10px">
-            <label><span>${c.label}</span><span>${c.val}/200</span></label>
-            <div class="perf-bg"><div class="perf-fill comp-bar-anim" data-val="${c.val / 2}" style="width:0%"></div></div>
-          </div>`,
+      /* ═══════════ RENDER PROVA ═══════════ */
+      function md2html(str) {
+        if (!str) return "";
+        return str
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(
+            /!\[.*?\]\((.*?)\)/g,
+            '<img src="$1" style="max-width:100%;border-radius:8px;margin-top:8px" onerror="this.style.display=\'none\'">',
           )
-          .join("")}
-      </div>
+          .replace(/\n/g, "<br>");
+      }
 
-      <div class="result-buttons">
-        <button class="btn btn-primary" onclick="voltarInicio()">
-          ${SVG.reload()} Novo Simulado
-        </button>
-        <button class="btn btn-ghost" onclick="iniciarRedacao()">
-          ${SVG.pen("#3d3452")} Tentar Novamente
-        </button>
+      function renderProva(area, ano, isDemo) {
+        hide("home");
+        const dyn = $("dyn");
+        dyn.style.display = "block";
+
+        const badge = BADGE[area] || "b-lc";
+        const aname = AREA_NAMES[area] || area;
+
+        const demoNote = isDemo
+          ? `<div class="notice">⚠️ <strong>Modo demonstração:</strong> Questões de ${aname} carregadas (API indisponível no momento).</div>`
+          : "";
+
+        // Gera o HTML das questões
+        let cardsHtml = "";
+        for (let i = 0; i < questions.length; i++) {
+          const q = questions[i];
+          const ctx = q.context || "";
+          const stmt =
+            q.alternativesIntroduction ||
+            q.title ||
+            "Enunciado não disponível.";
+          const disc = q.discipline || area;
+          const yr = q.year || ano;
+
+          let optsHtml = "";
+          const alternatives = q.alternatives || [];
+          for (let j = 0; j < alternatives.length; j++) {
+            const alt = alternatives[j];
+            const txt = (alt.text || "")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+            optsHtml += `<button class="opt" onclick="pick(${i}, '${alt.letter}')" data-q="${i}" data-letter="${alt.letter}">
+        <span class="oletter">${alt.letter}</span>
+        <span>${txt}</span>
+      </button>`;
+          }
+
+          cardsHtml += `
+    <div class="qcard" id="qc${i}">
+      <div class="qnum">
+        Questão ${i + 1} de ${questions.length}
+        <span class="ytag">ENEM ${yr}</span>
+        <span class="dtag">${disc}</span>
+      </div>
+      ${ctx ? `<div class="qctx">${md2html(ctx)}</div>` : ""}
+      <div class="qtext">${stmt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+      <div class="opts">${optsHtml}</div>
+      <div class="fb" id="fb${i}"></div>
+    </div>`;
+        }
+
+        dyn.innerHTML = `
+    <div class="qwrap">
+      <div class="qh">
+        <span class="area-badge ${badge}">${aname}</span>
+        <div class="qtitle">Simulado ENEM ${ano}</div>
+        <div class="qmeta">${questions.length} questões · Responda com atenção</div>
+      </div>
+      ${demoNote}
+      <div class="prog-wrap">
+        <div class="prog-row">
+          <span id="countTxt">0 de ${questions.length} respondidas</span>
+          <span id="pctTxt">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+      ${cardsHtml}
+    </div>
+    <div class="qfooter">
+      <span class="fscore" id="footerScore">⏱ 00:00</span>
+      <div class="fbtns">
+        <button class="btn btn-g" onclick="goHome()">← Voltar</button>
+        <button class="btn btn-p" onclick="finish()">Finalizar Prova ✓</button>
       </div>
     </div>`;
 
-        // animar barras
-        setTimeout(() => {
-          document.querySelectorAll(".comp-bar-anim").forEach((bar) => {
-            bar.style.width = bar.getAttribute("data-val") + "%";
-          });
-        }, 100);
-
-        lancarConfetti();
+        startTimer();
       }
 
-      /* ═══════════════════════════════════════
-   VOLTAR AO INÍCIO
-═══════════════════════════════════════ */
-      function voltarInicio() {
-        pararCronometro();
-        segundos = 0;
-        questoesAtuais = [];
-        respostasCorretas = [];
-        respostasUsuario = [];
-        areaAtual = "";
-        mostrarHome();
-      }
+      /* ═══════════ PICK ANSWER ═══════════ */
+      function pick(qi, letter) {
+        // Se já respondeu, não faz nada
+        if (answers[qi] !== null) return;
 
-      /* ═══════════════════════════════════════
-   CONFETTI
-═══════════════════════════════════════ */
-      function lancarConfetti() {
-        const cols = [
-          "#f8b4c8",
-          "#c5b8f0",
-          "#a8e6cf",
-          "#a8d8f0",
-          "#ffd3b6",
-          "#fff",
-        ];
-        for (let i = 0; i < 80; i++) {
-          setTimeout(() => {
-            const el = document.createElement("div");
-            el.className = "cpiece";
-            const sz = 6 + Math.random() * 10;
-            el.style.cssText = `left:${Math.random() * 100}vw;top:-20px;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random() * cols.length)]};border-radius:${Math.random() > 0.5 ? "50%" : "2px"};animation-duration:${2 + Math.random() * 3}s`;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 5000);
-          }, i * 40);
+        // Salva a resposta
+        answers[qi] = letter;
+
+        // Encontra todas as opções da questão
+        const qcard = $(`qc${qi}`);
+        if (!qcard) return;
+
+        const opts = qcard.querySelectorAll(".opt");
+        const cor = correct[qi];
+        const hit = letter === cor;
+
+        // Aplica os estilos
+        opts.forEach((opt) => {
+          const optLetter = opt.getAttribute("data-letter");
+          opt.disabled = true;
+          opt.classList.remove("sel");
+
+          if (optLetter === cor) {
+            opt.classList.add("ok");
+          }
+          if (optLetter === letter) {
+            opt.classList.add("sel");
+            if (!hit) {
+              opt.classList.add("bad");
+            }
+          }
+        });
+
+        // Mostra feedback
+        const fb = $(`fb${qi}`);
+        if (fb) {
+          fb.className = "fb show " + (hit ? "ok" : "bad");
+          fb.textContent = hit
+            ? "✅ Correto! Ótima resposta."
+            : `❌ Incorreto. A resposta correta é a alternativa ${cor}.`;
         }
+
+        // Atualiza progresso
+        updateProg();
+      }
+
+      function updateProg() {
+        const total = questions.length;
+        const done = answers.filter((a) => a !== null).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        const ct = $("countTxt");
+        if (ct) ct.textContent = `${done} de ${total} respondidas`;
+
+        const pt = $("pctTxt");
+        if (pt) pt.textContent = `${pct}%`;
+
+        const pf = $("progFill");
+        if (pf) pf.style.width = pct + "%";
+      }
+
+      /* ═══════════ FINISH ═══════════ */
+      function finish() {
+        const blank = answers.filter((a) => a === null).length;
+        if (
+          blank > 0 &&
+          !confirm(`${blank} questão(ões) sem resposta. Finalizar mesmo assim?`)
+        )
+          return;
+
+        stopTimer();
+        const time = fmt(secs);
+
+        let hits = 0;
+        questions.forEach((_, i) => {
+          if (answers[i] && answers[i] === correct[i]) hits++;
+        });
+
+        const total = questions.length;
+        const errs = answers.filter((a, i) => a && a !== correct[i]).length;
+        const skip = answers.filter((a) => !a).length;
+        const pct = total ? Math.round((hits / total) * 100) : 0;
+        const nota = Math.round(300 + (pct / 100) * 600);
+
+        let emoji = "😔",
+          msg = "Continue praticando!";
+        if (pct >= 90) {
+          emoji = "🏆";
+          msg = "Excelente! Nota máxima!";
+        } else if (pct >= 70) {
+          emoji = "🎉";
+          msg = "Muito bem! Ótimo resultado!";
+        } else if (pct >= 50) {
+          emoji = "👍";
+          msg = "Bom resultado! Continue estudando.";
+        } else if (pct >= 30) {
+          emoji = "📚";
+          msg = "Ainda há espaço para melhorar.";
+        }
+
+        $("dyn").innerHTML = `
+    <div class="rwrap">
+      <div class="remoji">${emoji}</div>
+      <div class="rtitle">${msg}</div>
+      <div class="rnota">${nota}</div>
+      <div class="rsub">Nota simulada ENEM · ${pct}% de aproveitamento</div>
+      <div class="rcard">
+        <h4>Resumo</h4>
+        <div class="rgrid">
+          <div class="ri"><span class="rl">Acertos</span><span class="rv g">${hits}</span></div>
+          <div class="ri"><span class="rl">Erros</span><span class="rv r">${errs}</span></div>
+          <div class="ri"><span class="rl">Puladas</span><span class="rv l">${skip}</span></div>
+        </div>
+      </div>
+      <div class="rcard" style="text-align:left">
+        <h4>Detalhes</h4>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;justify-content:space-between"><span>Total de questões</span><strong>${total}</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Tempo utilizado</span><strong>${time}</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Aproveitamento</span><strong style="color:var(--lav)">${pct}%</strong></div>
+          <div style="height:8px;background:rgba(197,184,240,.2);border-radius:99px">
+            <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--lav),var(--lav-m));border-radius:99px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-g" onclick="goHome()">← Início</button>
+        <button class="btn btn-p" onclick="loadProva('${areaKey}')">🔄 Refazer Prova</button>
+      </div>
+    </div>`;
+      }
+
+      /* ═══════════ REDAÇÃO ═══════════ */
+      const TEMAS = [
+        {
+          ano: "2023",
+          tema: "Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil",
+          motis: [
+            "Pesquisas indicam que mulheres dedicam, em média, mais do dobro de horas que os homens em trabalhos de cuidado não remunerados.",
+            "O trabalho doméstico e de cuidado é fundamental para a reprodução social, mas permanece invisível às estatísticas econômicas.",
+            "A pandemia de Covid-19 explicitou a sobrecarga das mulheres.",
+          ],
+        },
+        {
+          ano: "2022",
+          tema: "Desafios para a valorização de comunidades e povos tradicionais no Brasil",
+          motis: [
+            "Populações quilombolas, indígenas e ribeirinhas enfrentam dificuldades de acesso a serviços básicos.",
+            "O Brasil abriga mais de 300 povos indígenas e 1,3 mil comunidades quilombolas.",
+            "O reconhecimento dos saberes tradicionais como patrimônio cultural é uma demanda urgente.",
+          ],
+        },
+        {
+          ano: "2021",
+          tema: "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil",
+          motis: [
+            "Cerca de 3 milhões de brasileiros não possuem registro de nascimento.",
+            "Sem documento, o cidadão não existe para o Estado.",
+            "Populações indígenas e quilombolas são as mais afetadas pela falta de documentação.",
+          ],
+        },
+      ];
+
+      function startRedacao() {
+        hide("home");
+        const dyn = $("dyn");
+        dyn.style.display = "block";
+        const tema = TEMAS[Math.floor(Math.random() * TEMAS.length)];
+        const motisHtml = tema.motis
+          .map((m) => `<div class="moti">${m}</div>`)
+          .join("");
+
+        dyn.innerHTML = `
+    <div class="redwrap">
+      <div class="temabox">
+        <div class="temalbl">Tema da Redação · ENEM ${tema.ano}</div>
+        <div class="tematitle">${tema.tema}</div>
+        <div class="motis">
+          <div style="font-size:.66rem;opacity:.55;margin-bottom:4px">Textos motivadores</div>
+          ${motisHtml}
+        </div>
+      </div>
+      <div class="edbox">
+        <div class="edmeta">
+          <span>Redação dissertativo-argumentativa</span>
+          <span id="wc">0 palavras</span>
+        </div>
+        <textarea id="rtxt" placeholder="Escreva aqui sua redação..."></textarea>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-g" onclick="goHome()">← Voltar</button>
+          <button class="btn btn-p" onclick="corrigirRedacao()">✨ Corrigir</button>
+        </div>
+      </div>
+      <div id="corBox"></div>
+    </div>`;
+
+        $("rtxt").addEventListener("input", function () {
+          const w = this.value.trim().split(/\s+/).filter(Boolean).length;
+          $("wc").textContent = w + " palavras";
+        });
+        startTimer();
+      }
+
+      function corrigirRedacao() {
+        const txt = ($("rtxt") || {}).value || "";
+        if (txt.trim().split(/\s+/).filter(Boolean).length < 30) {
+          alert("Escreva ao menos 30 palavras antes de corrigir.");
+          return;
+        }
+        const cb = $("corBox");
+        cb.innerHTML = `<div class="iaload"><div class="spin"></div><p>🤖 Analisando sua redação...</p></div>`;
+
+        setTimeout(() => {
+          const palavras = txt.trim().split(/\s+/).filter(Boolean).length;
+          const nota = Math.min(
+            1000,
+            Math.max(0, 400 + Math.floor(palavras * 2.5)),
+          );
+          cb.innerHTML = `
+      <div class="corbox">
+        <h3>📋 Resultado da Correção</h3>
+        <div class="nfbox">
+          <div><div class="nfnum">${nota}</div><div class="nflbl">de 1000 pontos</div></div>
+        </div>
+        <div class="iadis">✨ Correção simulada baseada no comprimento do texto</div>
+      </div>`;
+        }, 1500);
       }
     </script>
   </body>
